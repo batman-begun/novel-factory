@@ -1,0 +1,342 @@
+test_CR01_mixed_direct_and_p_text_is_lossless (__main__.ReviewTests.test_CR01_mixed_direct_and_p_text_is_lossless)
+CR01: direct text and tails must survive alongside >=3 p elements. ... FAIL
+test_CR02_entities_are_decoded (__main__.ReviewTests.test_CR02_entities_are_decoded)
+CR02: <br>-based fallback must decode HTML entities. ... FAIL
+test_CR03_mixed_payload_and_visible_prose_survive (__main__.ReviewTests.test_CR03_mixed_payload_and_visible_prose_survive)
+CR03: decoded JS payload must not replace unrelated visible prose. ... FAIL
+test_CR04_noise_filter_does_not_delete_real_dialogue (__main__.ReviewTests.test_CR04_noise_filter_does_not_delete_real_dialogue)
+CR04: real dialogue containing ad-like text must not be deleted. ... FAIL
+test_CR05_extra_heading_requires_structural_boundary (__main__.ReviewTests.test_CR05_extra_heading_requires_structural_boundary)
+CR05: prose beginning 尾声 is not automatically an extra chapter. ... FAIL
+test_CR06_digit_by_digit_chinese_numerals (__main__.ReviewTests.test_CR06_digit_by_digit_chinese_numerals)
+CR06: Chinese digit sequence 一〇一 should mean 101. ... FAIL
+test_CR07_short_descending_toc_is_ordered (__main__.ReviewTests.test_CR07_short_descending_toc_is_ordered)
+CR07: 5 chapter newest-first TOC must still start at chapter 1. ... FAIL
+test_CR08_descending_paginated_toc_is_globally_ordered (__main__.ReviewTests.test_CR08_descending_paginated_toc_is_globally_ordered)
+CR08: sort entire paginated TOC, not each page separately. ... FAIL
+test_CR09_linear_reader_keeps_current_body_page (__main__.ReviewTests.test_CR09_linear_reader_keeps_current_body_page)
+CR09: current linear-reader page containing prose must be retained. ... FAIL
+test_CR10_pagination_cycle_is_not_success (__main__.ReviewTests.test_CR10_pagination_cycle_is_not_success)
+CR10: cycle in a next-page chain must report incomplete rather than done. ... FAIL
+test_CR11_last_task_without_heading_is_detected (__main__.ReviewTests.test_CR11_last_task_without_heading_is_detected)
+CR11: 2 chapter tasks must not silently merge into 1 successful chapter. ... FAIL
+test_CR12_duplicate_content_is_flagged (__main__.ReviewTests.test_CR12_duplicate_content_is_flagged)
+CR12: identical chapter bodies across distinct titles should raise a flag. ... FAIL
+test_CR13_paywall_placeholder_not_accepted_as_story (__main__.ReviewTests.test_CR13_paywall_placeholder_not_accepted_as_story)
+CR13: 200-OK login/payment placeholder is not a successfully crawled chapter. ... FAIL
+test_CR14_title_cannot_escape_books_directory (__main__.ReviewTests.test_CR14_title_cannot_escape_books_directory)
+CR14: source title must never become path traversal in output paths. ... FAIL
+test_CR15_resume_recovers_missing_done_artifact (__main__.ReviewTests.test_CR15_resume_recovers_missing_done_artifact)
+CR15: missing artifact of a done task must be refetched by resume. ... FAIL
+test_CR16_broken_cache_does_not_permanently_poison_url (__main__.ReviewTests.test_CR16_broken_cache_does_not_permanently_poison_url)
+CR16: corrupt gzip cache should invalidate/refetch, not fail before network. ... FAIL
+test_CR17_open_primary_breaker_can_use_mirror (__main__.ReviewTests.test_CR17_open_primary_breaker_can_use_mirror)
+CR17: open breaker for primary should still allow healthy mirror. ... FAIL
+test_CR18_big5_without_charset_is_not_garbled (__main__.ReviewTests.test_CR18_big5_without_charset_is_not_garbled)
+CR18: valid Big5 with missing charset must not be guessed as GB18030. ... FAIL
+test_CR19_xlsx_source_is_text_not_formula (__main__.ReviewTests.test_CR19_xlsx_source_is_text_not_formula)
+CR19: source starting with = must stay literal in XLSX. ... FAIL
+test_CR20_export_provenance_is_actual_origin (__main__.ReviewTests.test_CR20_export_provenance_is_actual_origin)
+CR20: a non-52shuku crawl must not be labelled 52shuku. ... FAIL
+test_CR21_explicit_content_selector_should_not_silently_fallback (__main__.ReviewTests.test_CR21_explicit_content_selector_should_not_silently_fallback)
+CR21: broken explicit selector must not silently extract another container. ... FAIL
+test_CR22_legado_nested_link_accessor_works (__main__.ReviewTests.test_CR22_legado_nested_link_accessor_works)
+CR22: supported CSS chapterUrl a@href must work on selected li wrappers. ... FAIL
+test_CR23_generic_toc_excludes_unrelated_sidebar (__main__.ReviewTests.test_CR23_generic_toc_excludes_unrelated_sidebar)
+CR23: unrelated sidebar chapter links must not join selected book TOC. ... FAIL
+test_control_failed_fetch_not_done (__main__.ReviewTests.test_control_failed_fetch_not_done) ... ok
+test_control_normal_config_job (__main__.ReviewTests.test_control_normal_config_job) ... ok
+
+======================================================================
+FAIL: test_CR01_mixed_direct_and_p_text_is_lossless (__main__.ReviewTests.test_CR01_mixed_direct_and_p_text_is_lossless)
+CR01: direct text and tails must survive alongside >=3 p elements.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 63, in test_CR01_mixed_direct_and_p_text_is_lossless
+    self.assertIn('中间正文',text,repr(text))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '中间正文' not found in '段落甲。段落乙。段落丙。' : '段落甲。段落乙。段落丙。'
+
+======================================================================
+FAIL: test_CR02_entities_are_decoded (__main__.ReviewTests.test_CR02_entities_are_decoded)
+CR02: <br>-based fallback must decode HTML entities.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 69, in test_CR02_entities_are_decoded
+    self.assertEqual(result,['甲&乙。','他说：<结束>。'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['甲&amp;乙。', '他说：&lt;结束&gt;。'] != ['甲&乙。', '他说：<结束>。']
+
+First differing element 0:
+'甲&amp;乙。'
+'甲&乙。'
+
+- ['甲&amp;乙。', '他说：&lt;结束&gt;。']
++ ['甲&乙。', '他说：<结束>。']
+
+======================================================================
+FAIL: test_CR03_mixed_payload_and_visible_prose_survive (__main__.ReviewTests.test_CR03_mixed_payload_and_visible_prose_survive)
+CR03: decoded JS payload must not replace unrelated visible prose.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 76, in test_CR03_mixed_payload_and_visible_prose_survive
+    self.assertIn('必须保留的开场',result)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '必须保留的开场' not found in '她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌上的书，终于明白了事情的经过。'
+
+======================================================================
+FAIL: test_CR04_noise_filter_does_not_delete_real_dialogue (__main__.ReviewTests.test_CR04_noise_filter_does_not_delete_real_dialogue)
+CR04: real dialogue containing ad-like text must not be deleted.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 83, in test_CR04_noise_filter_does_not_delete_real_dialogue
+    self.assertIn(body,result[0]['paras'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '他说：“请大家收藏这本书，那是她唯一留下的东西。”' not found in ['她点了点头。']
+
+======================================================================
+FAIL: test_CR05_extra_heading_requires_structural_boundary (__main__.ReviewTests.test_CR05_extra_heading_requires_structural_boundary)
+CR05: prose beginning 尾声 is not automatically an extra chapter.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 88, in test_CR05_extra_heading_requires_structural_boundary
+    self.assertEqual(len(result),1,repr([c['title'] for c in result]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : ['第1章', '尾声渐渐消散，她终于放下了手。']
+
+======================================================================
+FAIL: test_CR06_digit_by_digit_chinese_numerals (__main__.ReviewTests.test_CR06_digit_by_digit_chinese_numerals)
+CR06: Chinese digit sequence 一〇一 should mean 101.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 92, in test_CR06_digit_by_digit_chinese_numerals
+    self.assertEqual(cn2int('一〇一'),101)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 101
+
+======================================================================
+FAIL: test_CR07_short_descending_toc_is_ordered (__main__.ReviewTests.test_CR07_short_descending_toc_is_ordered)
+CR07: 5 chapter newest-first TOC must still start at chapter 1.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 97, in test_CR07_short_descending_toc_is_ordered
+    self.assertTrue(plan.urls[0].endswith('/1'),repr(plan.urls))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['https://origin.invalid/c/5', 'https://origin.invalid/c/4', 'https://origin.invalid/c/3', 'https://origin.invalid/c/2', 'https://origin.invalid/c/1']
+
+======================================================================
+FAIL: test_CR08_descending_paginated_toc_is_globally_ordered (__main__.ReviewTests.test_CR08_descending_paginated_toc_is_globally_ordered)
+CR08: sort entire paginated TOC, not each page separately.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 103, in test_CR08_descending_paginated_toc_is_globally_ordered
+    self.assertEqual([int(u.rsplit('/',1)[1]) for u in plan.urls],list(range(1,13)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6] != [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+First differing element 0:
+7
+1
+
+- [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6]
++ [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+======================================================================
+FAIL: test_CR09_linear_reader_keeps_current_body_page (__main__.ReviewTests.test_CR09_linear_reader_keeps_current_body_page)
+CR09: current linear-reader page containing prose must be retained.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 109, in test_CR09_linear_reader_keeps_current_body_page
+    self.assertIn('https://origin.invalid/book.html',plan.urls)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://origin.invalid/book.html' not found in ['https://origin.invalid/book_2.html']
+
+======================================================================
+FAIL: test_CR10_pagination_cycle_is_not_success (__main__.ReviewTests.test_CR10_pagination_cycle_is_not_success)
+CR10: cycle in a next-page chain must report incomplete rather than done.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 115, in test_CR10_pagination_cycle_is_not_success
+    self.assertNotEqual(j['state'],D.DONE,'cycle was silently accepted as complete')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'done' == 'done' : cycle was silently accepted as complete
+
+======================================================================
+FAIL: test_CR11_last_task_without_heading_is_detected (__main__.ReviewTests.test_CR11_last_task_without_heading_is_detected)
+CR11: 2 chapter tasks must not silently merge into 1 successful chapter.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 121, in test_CR11_last_task_without_heading_is_detected
+    self.assertTrue(j['state']!=D.DONE or j['chapters']==2,repr(j))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'id': 'd1030cbdaa66', 'url': 'https://origin.invalid/book/123.html', 'template': None, 'title': None, 'author': None, 'status_note': None, 'state': 'done', 'error': None, 'pages_total': 2, 'pages_done': 2, 'chapters': 1, 'chars': 1440, 'xlsx_path': '<temp>', 'created_at': 1795755724.574031, 'updated_at': 1795755724.599612}
+
+======================================================================
+FAIL: test_CR12_duplicate_content_is_flagged (__main__.ReviewTests.test_CR12_duplicate_content_is_flagged)
+CR12: identical chapter bodies across distinct titles should raise a flag.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 127, in test_CR12_duplicate_content_is_flagged
+    self.assertTrue(any('DUPLICATE_CONTENT' in x for x in report['errors']+report['warnings']),repr(report))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'book': '测试', 'author': '', 'status': '', 'chapters': 2, 'segments': 0, 'errors': [], 'warnings': [], 'last_chapter_num': 2, 'median_chapter_len': 720, 'chapter_len_min': 720, 'chapter_len_max': 720, 'len_outliers': [], 'total_chars': 1440, 'cjk_ratio': 0.875, 'pua_total': 0}
+
+======================================================================
+FAIL: test_CR13_paywall_placeholder_not_accepted_as_story (__main__.ReviewTests.test_CR13_paywall_placeholder_not_accepted_as_story)
+CR13: 200-OK login/payment placeholder is not a successfully crawled chapter.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 133, in test_CR13_paywall_placeholder_not_accepted_as_story
+    self.assertNotEqual(j['state'],D.DONE,repr(j))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'done' == 'done' : {'id': '3798b1a0fc85', 'url': 'https://origin.invalid/book/123.html', 'template': None, 'title': None, 'author': None, 'status_note': None, 'state': 'done', 'error': None, 'pages_total': 1, 'pages_done': 1, 'chapters': 1, 'chars': 600, 'xlsx_path': '<temp>', 'created_at': 1795755724.6083, 'updated_at': 1795755724.632403}
+
+======================================================================
+FAIL: test_CR14_title_cannot_escape_books_directory (__main__.ReviewTests.test_CR14_title_cannot_escape_books_directory)
+CR14: source title must never become path traversal in output paths.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 139, in test_CR14_title_cannot_escape_books_directory
+    self.assertTrue(output.resolve().is_relative_to(books.resolve()),str(output.resolve()))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : /private<temp>
+
+======================================================================
+FAIL: test_CR15_resume_recovers_missing_done_artifact (__main__.ReviewTests.test_CR15_resume_recovers_missing_done_artifact)
+CR15: missing artifact of a done task must be refetched by resume.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 146, in test_CR15_resume_recovers_missing_done_artifact
+    self.assertEqual(j['state'],D.DONE,'calls='+repr(f.calls)+' error='+str(j['error']))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'done'
+- failed
++ done
+ : calls=[] error=NO_CHAPTERS: extract ra 0 chương — kiểm tra content selector, heading chương, hoặc nội dung nằm trong JS/ảnh
+
+======================================================================
+FAIL: test_CR16_broken_cache_does_not_permanently_poison_url (__main__.ReviewTests.test_CR16_broken_cache_does_not_permanently_poison_url)
+CR16: corrupt gzip cache should invalidate/refetch, not fail before network.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 154, in test_CR16_broken_cache_does_not_permanently_poison_url
+    f.get(self.url)
+    ~~~~~^^^^^^^^^^
+  File "./novelcrawl/fetch.py", line 162, in get
+    raw = f.read()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 349, in read
+    return self._buffer.read(size)
+           ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/_common/_streams.py", line 118, in readall
+    while data := self.read(sys.maxsize):
+                  ~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 570, in read
+    if not self._read_gzip_header():
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 539, in _read_gzip_header
+    last_mtime = _read_gzip_header(self._fp)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 499, in _read_gzip_header
+    raise BadGzipFile('Not a gzipped file (%r)' % magic)
+gzip.BadGzipFile: Not a gzipped file (b'no')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 156, in test_CR16_broken_cache_does_not_permanently_poison_url
+    self.assertTrue(network.called,'network was never attempted: '+repr(e))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : network was never attempted: BadGzipFile("Not a gzipped file (b'no')")
+
+======================================================================
+FAIL: test_CR17_open_primary_breaker_can_use_mirror (__main__.ReviewTests.test_CR17_open_primary_breaker_can_use_mirror)
+CR17: open breaker for primary should still allow healthy mirror.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 165, in test_CR17_open_primary_breaker_can_use_mirror
+    self.assertTrue(network.called,'returned before mirror fallback')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : returned before mirror fallback
+
+======================================================================
+FAIL: test_CR18_big5_without_charset_is_not_garbled (__main__.ReviewTests.test_CR18_big5_without_charset_is_not_garbled)
+CR18: valid Big5 with missing charset must not be guessed as GB18030.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 171, in test_CR18_big5_without_charset_is_not_garbled
+    self.assertEqual(decoded,text,'encoding='+encoding)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '硂琌\ue5e6琿羉砰いゅ\ue616弧ず甧\ue4c7代刚絪絏\ue4c9' != '這是一段繁體中文小說內容，測試編碼。'
+- 硂琌琿羉砰いゅ弧ず甧代刚絪絏
++ 這是一段繁體中文小說內容，測試編碼。
+ : encoding=gb18030
+
+======================================================================
+FAIL: test_CR19_xlsx_source_is_text_not_formula (__main__.ReviewTests.test_CR19_xlsx_source_is_text_not_formula)
+CR19: source starting with = must stay literal in XLSX.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 178, in test_CR19_xlsx_source_is_text_not_formula
+    self.assertEqual(w['segments']['F2'].data_type,'s','formula='+str(w['segments']['F2'].value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'f' != 's'
+- f
++ s
+ : formula==1+1
+
+======================================================================
+FAIL: test_CR20_export_provenance_is_actual_origin (__main__.ReviewTests.test_CR20_export_provenance_is_actual_origin)
+CR20: a non-52shuku crawl must not be labelled 52shuku.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 185, in test_CR20_export_provenance_is_actual_origin
+    self.assertNotEqual(w['segments']['I2'].value,'52shuku')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '52shuku' == '52shuku'
+
+======================================================================
+FAIL: test_CR21_explicit_content_selector_should_not_silently_fallback (__main__.ReviewTests.test_CR21_explicit_content_selector_should_not_silently_fallback)
+CR21: broken explicit selector must not silently extract another container.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 190, in test_CR21_explicit_content_selector_should_not_silently_fallback
+    self.assertEqual(result,[],'explicit config was silently ignored')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['第1章', '她走进房间，看着桌上的书，终于明白了事情的经过。她走进房间，看着桌[684 chars]经过。'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'第1章'
+
+Diff is 742 characters long. Set self.maxDiff to None to see it. : explicit config was silently ignored
+
+======================================================================
+FAIL: test_CR22_legado_nested_link_accessor_works (__main__.ReviewTests.test_CR22_legado_nested_link_accessor_works)
+CR22: supported CSS chapterUrl a@href must work on selected li wrappers.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 196, in test_CR22_legado_nested_link_accessor_works
+    self.assertEqual(plan.urls,['https://origin.invalid/c1'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['https://origin.invalid/c1']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'https://origin.invalid/c1'
+
+- []
++ ['https://origin.invalid/c1']
+
+======================================================================
+FAIL: test_CR23_generic_toc_excludes_unrelated_sidebar (__main__.ReviewTests.test_CR23_generic_toc_excludes_unrelated_sidebar)
+CR23: unrelated sidebar chapter links must not join selected book TOC.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./qa/crawler-review-2026-11-27/test_review_regressions.py", line 204, in test_CR23_generic_toc_excludes_unrelated_sidebar
+    self.assertEqual(len(plan.urls),6,repr(plan.urls))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 12 != 6 : ['https://origin.invalid/current/1', 'https://origin.invalid/current/2', 'https://origin.invalid/current/3', 'https://origin.invalid/current/4', 'https://origin.invalid/current/5', 'https://origin.invalid/current/6', 'https://origin.invalid/other/1', 'https://origin.invalid/other/2', 'https://origin.invalid/other/3', 'https://origin.invalid/other/4', 'https://origin.invalid/other/5', 'https://origin.invalid/other/6']
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.275s
+
+FAILED (failures=23)

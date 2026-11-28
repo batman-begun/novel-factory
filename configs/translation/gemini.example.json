@@ -1,0 +1,13 @@
+{
+  "kind": "gemini",
+  "model": "REPLACE_WITH_MODEL_AVAILABLE_TO_YOUR_FREE_PROJECT",
+  "key_env": "GEMINI_API_KEY",
+  "free_only": true,
+  "free_project_confirmed": false,
+  "rpm": 5,
+  "tpm": 0,
+  "rpd": 0,
+  "tpd": 0,
+  "quota_scope": "shared-google-project",
+  "quota_timezone": "America/Los_Angeles"
+}

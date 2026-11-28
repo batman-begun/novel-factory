@@ -1,0 +1,9 @@
+{
+  "host": "www.biquge365.net",
+  "_why": "trang sách chỉ có 6 chương mới nhất; TOC đầy đủ ở /newbook/{id}/",
+  "toc_url": "https://www.biquge365.net/newbook/{book}/",
+  "content": "#txt",
+  "title": "h1",
+  "remove": [".read_btn", ".like", ".toolbar"],
+  "follow_next": true
+}

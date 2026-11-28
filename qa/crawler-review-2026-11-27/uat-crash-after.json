@@ -1,0 +1,36 @@
+{
+  "job": {
+    "id": "8a3d7392eadd",
+    "url": "http://127.0.0.1:18871/book/slow",
+    "template": "config",
+    "title": "测试作品slow",
+    "author": "测试作者",
+    "status_note": "完结",
+    "state": "done",
+    "error": null,
+    "pages_total": 12,
+    "pages_done": 12,
+    "chapters": 12,
+    "chars": 9765,
+    "xlsx_path": "./qa/crawler-review-2026-11-27/runtime/data/books/测试作品slow-8a3d7392eadd/测试作品slow.xlsx",
+    "created_at": 1795755473.347944,
+    "updated_at": 1795755527.523852,
+    "stats": {
+      "done": 12
+    }
+  },
+  "origin_counts": {
+    "/chapter/slow/1.html": 1,
+    "/chapter/slow/2.html": 1,
+    "/chapter/slow/3.html": 1,
+    "/chapter/slow/4.html": 1,
+    "/chapter/slow/5.html": 2,
+    "/chapter/slow/6.html": 1,
+    "/chapter/slow/7.html": 1,
+    "/chapter/slow/8.html": 1,
+    "/chapter/slow/9.html": 1,
+    "/chapter/slow/10.html": 1,
+    "/chapter/slow/11.html": 1,
+    "/chapter/slow/12.html": 1
+  }
+}

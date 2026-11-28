@@ -1,0 +1,60 @@
+{
+  "mode": "cached HTML only; network disabled",
+  "job": {
+    "id": "d946ad94d87a",
+    "url": "https://www.52shuku.net/yanqing/25_b/bkgfk.html",
+    "template": "linear",
+    "title": "夺走龙傲天渣男的一切[快穿]",
+    "author": "亭下春",
+    "status_note": "完结",
+    "state": "done",
+    "error": null,
+    "pages_total": 162,
+    "pages_done": 162,
+    "chapters": 127,
+    "chars": 494917,
+    "xlsx_path": "./qa/crawler-improvement-2026-11-27/golden/books/夺走龙傲天渣男的一切-快穿-d946ad94d87a/夺走龙傲天渣男的一切-快穿.xlsx",
+    "created_at": 1795768712.21379,
+    "updated_at": 1795768714.679748,
+    "completeness": "catalogued"
+  },
+  "requests": 0,
+  "cache_hits": 163,
+  "qa": {
+    "book": "夺走龙傲天渣男的一切[快穿]",
+    "author": "亭下春",
+    "status": "完结",
+    "chapters": 127,
+    "segments": 13158,
+    "errors": [],
+    "warnings": [
+      "LEN_OUTLIERS: [(48, 10334), (88, 11512)] — chương dài/ngắn bất thường, có thể do nguồn gộp chương. KHÔNG tự sửa; đối chiếu nguồn khác."
+    ],
+    "last_chapter_num": 127,
+    "median_chapter_len": 3438,
+    "chapter_len_min": 2663,
+    "chapter_len_max": 11512,
+    "len_outliers": [
+      [
+        48,
+        10334
+      ],
+      [
+        88,
+        11512
+      ]
+    ],
+    "total_chars": 494917,
+    "cjk_ratio": 0.8584,
+    "pua_total": 0,
+    "blocks": 2133,
+    "missing_pages": [],
+    "task_errors": [],
+    "unit_kind": "page",
+    "inferred_headings": [],
+    "completeness": "catalogued",
+    "full_book_verified": false
+  },
+  "paragraphs_and_notes_match_review": true,
+  "translate_import_status": "checked"
+}

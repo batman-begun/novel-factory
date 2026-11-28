@@ -1,0 +1,12 @@
+{
+  "kind": "local",
+  "model": "REPLACE_WITH_YOUR_INSTALLED_MODEL_ID",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "free_only": true,
+  "rpm": 0,
+  "tpm": 0,
+  "rpd": 0,
+  "tpd": 0,
+  "quota_scope": "local-default",
+  "quota_timezone": "UTC"
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "openrouter",
+  "model": "REPLACE_WITH_EXPLICIT_MODEL:free",
+  "key_env": "OPENROUTER_API_KEY",
+  "free_only": true,
+  "rpm": 5,
+  "tpm": 0,
+  "rpd": 0,
+  "tpd": 0,
+  "quota_scope": "shared-openrouter-account",
+  "quota_timezone": "UTC"
+}

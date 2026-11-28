@@ -1,0 +1,332 @@
+[
+  {
+    "id": "C01",
+    "severity": "P1",
+    "title": "Extractor làm mất văn bản gốc trong HTML hỗn hợp",
+    "status": "confirmed bug",
+    "tests": [
+      "CR01",
+      "CR03"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 61,
+    "reason": "Khi có ≥3 phần tử p/heading, direct text và tail bị bỏ. Khi payload JS dài hơn DOM, extractor thay toàn bộ DOM bằng payload, bỏ phần mở/kết hiện hữu.",
+    "evidence": "Fixture có direct prose + 3 p chỉ còn ba p; fixture DOM + base64 mất câu mở và câu kết.",
+    "recommendation": "Duyệt DOM theo thứ tự và giữ text/tail; mở rộng payload tại vị trí gốc thay vì chọn một trong hai toàn văn. Test lossless trên fixture hỗn hợp."
+  },
+  {
+    "id": "C02",
+    "severity": "P1",
+    "title": "Noise filter xóa nhầm lời thoại có nghĩa",
+    "status": "confirmed bug",
+    "tests": [
+      "CR04"
+    ],
+    "source": "novelcrawl/text.py",
+    "line": 18,
+    "reason": "Regex search trên cả paragraph xóa toàn đoạn nếu chứa 请大家收藏, kể cả lời thoại thật trong truyện.",
+    "evidence": "他说：“请大家收藏这本书，那是她唯一留下的东西。” bị xóa hoàn toàn.",
+    "recommendation": "Giới hạn theo vị trí/DOM và dấu hiệu watermark đã xác nhận; giữ và flag trường hợp mơ hồ. Không xóa substring nội dung truyện."
+  },
+  {
+    "id": "C03",
+    "severity": "P1",
+    "title": "Trang mua chương/đăng nhập HTTP 200 được tính thành正文",
+    "status": "confirmed bug",
+    "tests": [
+      "CR13",
+      "UAT06"
+    ],
+    "source": "novelcrawl/pipeline.py",
+    "line": 108,
+    "reason": "Crawler chỉ kiểm challenge và paras không rỗng; validator không phân biệt paywall placeholder có chữ Hán với truyện.",
+    "evidence": "UAT 6 chương, chương 3 là thông báo phải mua/đăng nhập: job vẫn done, QA không có lỗi.",
+    "recommendation": "Phân loại blocked/login/paywall trước khi nhận正文, giữ lý do/task chưa đủ; không vượt nội dung khóa. Thêm fixtures 200-OK giả thành công."
+  },
+  {
+    "id": "C04",
+    "severity": "P1",
+    "title": "Mất danh tính chương nhưng job vẫn done",
+    "status": "confirmed bug + missing detection",
+    "tests": [
+      "CR11",
+      "CR12"
+    ],
+    "source": "novelcrawl/pipeline.py",
+    "line": 157,
+    "reason": "Các trang được nối thành một list paragraph rồi split; không đối chiếu label/ID chương từ TOC với kết quả. Validator không có kiểm tra trùng nội dung.",
+    "evidence": "Hai chapter tasks, task cuối thiếu heading: done 2/2 nhưng chỉ một chương. Hai body giống hệt với title khác không có cảnh báo.",
+    "recommendation": "Giữ metadata TOC/chapter task và source mapping, kiểm coverage theo contract adapter; thêm duplicate-body flag. Không ép số URL=chương cho linear-reader."
+  },
+  {
+    "id": "C05",
+    "severity": "P1",
+    "title": "Tên truyện có thể thoát khỏi thư mục output",
+    "status": "confirmed unsafe path construction",
+    "tests": [
+      "CR14"
+    ],
+    "source": "novelcrawl/pipeline.py",
+    "line": 24,
+    "reason": "slug chỉ thay ngoặc/khoảng trắng và dấu gạch, không chặn / hoặc ..; metadata không tin cậy được ghép thẳng vào output path.",
+    "evidence": "Tên ../escape cho resolved book directory nằm ngoài out/books. Test chỉ tính đường dẫn, không khai thác ghi file tùy ý.",
+    "recommendation": "Filename an toàn, chặn absolute/path separators/traversal, kiểm resolved containment trước mọi write; dùng ID làm thành phần đường dẫn chính."
+  },
+  {
+    "id": "C06",
+    "severity": "P1",
+    "title": "Generic TOC trộn chương từ khu vực truyện khác",
+    "status": "confirmed bug",
+    "tests": [
+      "CR23"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 283,
+    "reason": "Chọn container có tổng anchor chương cao nhất có thể chọn body; link ở sidebar/aside bị nhập vào cùng danh sách sách.",
+    "evidence": "HTML đầy đủ có 6 link /current và 6 link /other trong sidebar: plan trả 12 link.",
+    "recommendation": "Ưu tiên container TOC tập trung, loại sidebar/recommendations và kiểm URL/source scope; không chọn body chỉ vì đếm nhiều nhất."
+  },
+  {
+    "id": "C07",
+    "severity": "P1",
+    "title": "Phân trang có thể bỏ trang mà không báo thiếu",
+    "status": "confirmed edge bugs",
+    "tests": [
+      "CR09",
+      "CR10"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 185,
+    "reason": "LinearReader chỉ lấy link _N.html, bỏ trang hiện tại dù trang đó có正文; crawl coi gặp lại next URL là kết thúc bình thường.",
+    "evidence": "Reader có正文 chương 1 tại book.html chỉ plan book_2.html. Next-page trỏ vòng về trang đã thấy vẫn được done.",
+    "recommendation": "Phân biệt trang giới thiệu/trang đọc đầu; bảo toàn trang đọc hiện tại, kiểm coverage page range khi có bằng chứng. Cycle cần warning/error về completeness. Logic cycle ở pipeline.py:116."
+  },
+  {
+    "id": "C08",
+    "severity": "P2",
+    "title": "Nhận dạng heading và số chương gây split sai",
+    "status": "confirmed bugs",
+    "tests": [
+      "CR05",
+      "CR06"
+    ],
+    "source": "novelcrawl/text.py",
+    "line": 10,
+    "reason": "EXTRA_RE match prefix ngắn cả câu kể; cn2int không xử lý kiểu chữ số Hán đọc từng chữ số.",
+    "evidence": "尾声渐渐消散，她终于放下了手。 thành tên chương phụ; 一〇一 bị đổi thành 1 thay vì 101.",
+    "recommendation": "Nhận heading theo cấu trúc/context, không chỉ prefix; phân biệt dãy chữ số với số dùng 十百千; thêm test volume reset và câu kể gần heading."
+  },
+  {
+    "id": "C09",
+    "severity": "P2",
+    "title": "TOC đảo thứ tự chưa xử lý đúng toàn cục",
+    "status": "confirmed bugs",
+    "tests": [
+      "CR07",
+      "CR08"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 598,
+    "reason": "Chỉ đảo khi ≥6 số; TOC phân trang đảo từng trang nhưng ghép nguyên thứ tự các trang.",
+    "evidence": "TOC 5→1 giữ nguyên. Hai trang 12→7 và 6→1 thành 7..12,1..6.",
+    "recommendation": "Xác định hướng toàn TOC sau thu thập, bảo toàn volume/extra. Không sort toàn bộ theo số nếu có reset theo quyển. Paginated assembly ở sources.py:501."
+  },
+  {
+    "id": "C10",
+    "severity": "P2",
+    "title": "Resume không tự phục hồi artifact/cache hỏng",
+    "status": "confirmed recovery gaps",
+    "tests": [
+      "CR15",
+      "CR16"
+    ],
+    "source": "novelcrawl/pipeline.py",
+    "line": 100,
+    "reason": "Task done nhưng page JSON thiếu không được đưa lại pending. Cache gzip hỏng lỗi trước khi thử mạng, resume/new job tiếp tục đụng cache hỏng.",
+    "evidence": "Resume task done thiếu file: fetcher không được gọi và NO_CHAPTERS. Cache không hợp lệ: BadGzipFile, network chưa được thử.",
+    "recommendation": "Reconcile DB với artifact trước resume; kiểm integrity/invalidate cache hỏng và refetch. Ghi cache và metadata atomic. Đọc cache ở fetch.py:159."
+  },
+  {
+    "id": "C11",
+    "severity": "P2",
+    "title": "Circuit breaker làm hỏng reconnect và bỏ qua mirror",
+    "status": "confirmed operational bug",
+    "tests": [
+      "CR17",
+      "UAT08"
+    ],
+    "source": "novelcrawl/fetch.py",
+    "line": 172,
+    "reason": "Primary breaker open gây raise trước mirror fallback. Resume reset task nhưng không xử lý cooldown/waiting của fetcher.",
+    "evidence": "Nguồn UAT đã trả 200 trở lại; resume vẫn failed 1/6, task error circuit open ... retry in 900s. Mirror test không đi tới network.",
+    "recommendation": "Cho phép mirror khi primary đang mở, hiển thị cooldown/waiting và có chính sách probe lại khi user resume; không đốt attempts toàn bộ queue trong cooldown."
+  },
+  {
+    "id": "C12",
+    "severity": "P2",
+    "title": "Bấm gợi ý selector không điền được form",
+    "status": "confirmed browser bug",
+    "tests": [
+      "UAT10"
+    ],
+    "source": "novelcrawl/static/index.html",
+    "line": 153,
+    "reason": "setSel nhận cfgToc/cfgContent nhưng truyền trực tiếp cho querySelector, thiếu #.",
+    "evidence": "Click gợi ý thật trong browser: Uncaught TypeError: Cannot set properties of null (setting value), input vẫn rỗng.",
+    "recommendation": "Dùng getElementById hoặc selector đúng; kiểm browser cho cả content và toc, không chỉ kiểm JavaScript syntax."
+  },
+  {
+    "id": "C13",
+    "severity": "P2",
+    "title": "Lưu config trên UI làm mất cấu hình đã có",
+    "status": "confirmed browser bug",
+    "tests": [
+      "UAT13"
+    ],
+    "source": "novelcrawl/static/index.html",
+    "line": 178,
+    "reason": "Form không có author/follow_next nhưng save POST thay file, bỏ author và gán follow_next=true.",
+    "evidence": "Config trước author=#author, follow_next=false; bấm Lưu config không đổi trường nào: author mất và follow_next=true.",
+    "recommendation": "Round-trip đủ field hoặc PATCH có merge; field không hiển thị phải được bảo toàn. Cho user điều khiển follow_next."
+  },
+  {
+    "id": "C14",
+    "severity": "P2",
+    "title": "Config selector hỏng bị bỏ qua âm thầm",
+    "status": "confirmed behavior with unsafe fallback",
+    "tests": [
+      "CR21"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 529,
+    "reason": "Khi explicit content selector không khớp, Config.extract tự chuyển sang best_text_container mà không đưa ra dấu hiệu config hỏng.",
+    "evidence": "content=#does-not-exist vẫn trả nội dung #other thay vì báo selector mismatch.",
+    "recommendation": "Explicit config nên fail closed hoặc fallback có thông báo/confidence rõ và kiểm lại trước nhận; không xuất dưới vẻ ngoài đã dùng selector đúng."
+  },
+  {
+    "id": "C15",
+    "severity": "P2",
+    "title": "Job cũ biến khỏi UI và bị tạo trùng sau 50 job",
+    "status": "confirmed API bug",
+    "tests": [
+      "UAT12"
+    ],
+    "source": "novelcrawl/server.py",
+    "line": 129,
+    "reason": "List và dedupe đều dựa trên db.jobs() limit=50. Không có pagination hay ưu tiên active job.",
+    "evidence": "Một job paused cũ + 51 job mới: list không còn job paused, POST cùng URL tạo ID mới.",
+    "recommendation": "Dedupe truy vấn trực tiếp trạng thái/URL trong DB với bảo vệ race; list có phân trang và luôn truy cập được active/interrupted jobs. DB limit ở db.py:92."
+  },
+  {
+    "id": "C16",
+    "severity": "P2",
+    "title": "Thiếu charset Big5 bị giải mã sai",
+    "status": "confirmed decoding bug",
+    "tests": [
+      "CR18"
+    ],
+    "source": "novelcrawl/fetch.py",
+    "line": 80,
+    "reason": "Chọn encoding đầu tiên decode được và có ít nhất một ký tự CJK, không so chất lượng ứng viên.",
+    "evidence": "Big5 這是一段繁體中文小說內容，測試編碼。 bị nhận GB18030 thành chữ sai/PUA.",
+    "recommendation": "Ưu tiên bằng chứng encoding đáng tin, chấm chất lượng/roundtrip và đánh dấu mơ hồ. Test Big5 thiếu/sai header, không chỉ cache GBK có metadata."
+  },
+  {
+    "id": "C17",
+    "severity": "P2",
+    "title": "Nguồn XLSX bắt đầu = bị ghi thành formula",
+    "status": "confirmed export bug",
+    "tests": [
+      "CR19"
+    ],
+    "source": "novelcrawl/export_xlsx.py",
+    "line": 102,
+    "reason": "Chuỗi nguồn được ghi trực tiếp làm cell value và openpyxl nhận =... là công thức.",
+    "evidence": "Paragraph =1+1 có cell.data_type=f, không phải văn bản gốc. Test không chạy công thức hoặc gọi mạng.",
+    "recommendation": "Ép các ô nguồn/metadata thành literal text, giữ riêng các cột formula do app chủ động tạo; thêm round-trip test."
+  },
+  {
+    "id": "C18",
+    "severity": "P2",
+    "title": "Provenance xuất XLSX sai nguồn",
+    "status": "confirmed export bug",
+    "tests": [
+      "CR20"
+    ],
+    "source": "novelcrawl/export_xlsx.py",
+    "line": 102,
+    "reason": "Sheet segments và chapters gán cứng 52shuku bất kể site.",
+    "evidence": "Export metadata origin.invalid vẫn có src=52shuku.",
+    "recommendation": "Lưu URL/chapter/source provenance thật và đưa qua pipeline/export; không chỉ thay nhãn domain nếu vẫn thiếu ánh xạ paragraph→trang."
+  },
+  {
+    "id": "C19",
+    "severity": "P2",
+    "title": "Fallback HTML để nguyên entity trong正文",
+    "status": "confirmed extraction bug",
+    "tests": [
+      "CR02"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 70,
+    "reason": "tostring rồi strip tag không HTML-unescape.",
+    "evidence": "甲&amp;乙。 và &lt;结束&gt; còn nguyên entity thay vì & và <结束>.",
+    "recommendation": "Trích text bằng DOM có bảo toàn br/block hoặc decode entity đúng một lần, không regex-strip toàn HTML."
+  },
+  {
+    "id": "C20",
+    "severity": "P2",
+    "title": "Legado CSS chapterUrl không hoạt động với wrapper",
+    "status": "confirmed subset implementation bug",
+    "tests": [
+      "CR22"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 759,
+    "reason": "Nếu biểu thức có href, code đọc href của node chapterList, không evaluate CSS accessor.",
+    "evidence": "chapterList=li, chapterUrl=a@href trả không có URL dù li có anchor hợp lệ.",
+    "recommendation": "Chạy expression selector/accessor trên wrapper; detect unsupported syntax rõ. Không quảng bá tương thích toàn Legado."
+  },
+  {
+    "id": "C21",
+    "severity": "P2",
+    "title": "Chưa có trạng thái completeness độc lập với done",
+    "status": "known limitation, reproduced",
+    "tests": [
+      "UAT07"
+    ],
+    "source": "novelcrawl/sources.py",
+    "line": 377,
+    "reason": "generic-single đã ghi note chưa xác nhận cả bộ nhưng run_job vẫn DONE nếu validator không có error. Plan không chứng minh số chương cuối kỳ vọng.",
+    "evidence": "URL chương 1 có link 下一章: done 1/1, chỉ một chương. Note thừa nhận chưa đủ không được đưa thành chất lượng đầu ra riêng.",
+    "recommendation": "Tách execution complete khỏi completeness verified/unknown/partial; hiển thị cảnh báo trên UI/export và gate handoff Translate. Không hứa phát hiện mọi đoạn thiếu nếu nguồn đã thiếu."
+  },
+  {
+    "id": "C22",
+    "severity": "P3",
+    "title": "API nhận URL không hợp lệ",
+    "status": "confirmed validation gap",
+    "tests": [
+      "UAT11"
+    ],
+    "source": "novelcrawl/server.py",
+    "line": 27,
+    "reason": "NewJob.url chỉ là str, không validate HTTP(S)/host.",
+    "evidence": "POST url=this is not a URL autostart=false được nhận thành queued job.",
+    "recommendation": "Validate URL/scheme và trả lỗi có thể sửa ở form; UI create phải hiển thị lỗi HTTP/network thay vì im lặng."
+  },
+  {
+    "id": "C23",
+    "severity": "P3",
+    "title": "UI bị tràn ngang trên màn hình nhỏ",
+    "status": "observed limitation",
+    "tests": [
+      "UAT14"
+    ],
+    "source": "novelcrawl/static/index.html",
+    "line": 1,
+    "reason": "Bảng và config grid chưa có bố cục nhỏ phù hợp.",
+    "evidence": "Viewport 390px có document width 661px. Luồng desktop vẫn sử dụng được.",
+    "recommendation": "Nếu mobile/tablet thuộc phạm vi: table wrapper scroll rõ, responsive form, nút và trạng thái luôn đọc được; không phải blocker nếu chỉ target Mac desktop."
+  }
+]

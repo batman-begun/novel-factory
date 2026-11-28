@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "content": "#story",
+      "pass": true,
+      "scenario": "selector_clicks",
+      "toc": "#toc"
+    },
+    {
+      "config": {
+        "author": "#author",
+        "content": "#story",
+        "follow_next": false,
+        "host": "127.0.0.1:18871",
+        "title": "h1",
+        "toc": "#toc a"
+      },
+      "pass": true,
+      "scenario": "config_roundtrip"
+    },
+    {
+      "pass": true,
+      "scenario": "mobile_no_document_overflow",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "message": "[{\"type\":\"value_error\",\"loc\":[\"body\",\"url\"],\"msg\":\"Value error, URL phải là http(s) với hostname hợp lệ\",\"input\":\"this is not a URL\",\"ctx\":{\"error\":{}}}]",
+      "pass": true,
+      "scenario": "invalid_url_error_visible",
+      "url": "this is not a URL"
+    },
+    {
+      "chapters": 6,
+      "completeness": "catalogued",
+      "pass": true,
+      "scenario": "normal_crawl_from_ui",
+      "state": "done"
+    }
+  ],
+  "screenshotLimitation": "snapshot unavailable: browser is not producing screenshot frames; DOM and interaction checks succeeded",
+  "viewport": {
+    "scrollWidth": 390,
+    "width": 390
+  }
+}

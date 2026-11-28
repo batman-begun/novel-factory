@@ -1,0 +1,32 @@
+{
+  "book": "测试作品locked",
+  "author": "测试作者",
+  "status": "完结",
+  "chapters": 5,
+  "segments": 5,
+  "errors": [
+    "GAP: thiếu 1 chương — [(3, 2, 4, '第4章 测试')] (vị trí, có, chờ, tiêu đề)",
+    "MISSING_PAGES: [3] (n=1)"
+  ],
+  "warnings": [],
+  "last_chapter_num": 6,
+  "missing_chapters": 1,
+  "median_chapter_len": 805,
+  "chapter_len_min": 805,
+  "chapter_len_max": 805,
+  "len_outliers": [],
+  "total_chars": 4025,
+  "cjk_ratio": 0.8696,
+  "pua_total": 0,
+  "blocks": 5,
+  "missing_pages": [
+    3
+  ],
+  "task_errors": [
+    "TASK 3: CONTENT_BLOCKED: login/paywall/loading placeholder; 本章节为付费内容"
+  ],
+  "unit_kind": "chapter",
+  "inferred_headings": [],
+  "completeness": "incomplete",
+  "full_book_verified": false
+}

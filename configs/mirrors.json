@@ -1,0 +1,6 @@
+{
+  "_doc": "Mirror map: host chết → thử host khác với cùng path. Chỉ dùng cho site cùng CMS/nội dung.",
+  "www.52shuku.net": ["www.52shuku.vip", "po5.net"],
+  "www.52shuku.vip": ["www.52shuku.net", "po5.net"],
+  "po5.net": ["www.52shuku.net", "www.52shuku.vip"]
+}

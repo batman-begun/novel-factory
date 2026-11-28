@@ -1,0 +1,42 @@
+test_delta_requires_current_source_evidence (test_translate.CoreTests.test_delta_requires_current_source_evidence) ... ok
+test_future_context_filtered_and_provisional_not_confirmed (test_translate.CoreTests.test_future_context_filtered_and_provisional_not_confirmed) ... ok
+test_glossary_longest_match_and_no_cascade (test_translate.CoreTests.test_glossary_longest_match_and_no_cascade) ... ok
+test_glossary_regex_backrefs_and_export_stage (test_translate.CoreTests.test_glossary_regex_backrefs_and_export_stage) ... ok
+test_long_paragraph_split_offsets_are_lossless (test_translate.CoreTests.test_long_paragraph_split_offsets_are_lossless) ... ok
+test_reordered_source_rejected (test_translate.CoreTests.test_reordered_source_rejected) ... ok
+test_audit_correction_is_anchored_and_preserves_raw (test_translate.PipelineCase.test_audit_correction_is_anchored_and_preserves_raw) ... ok
+test_audit_locked_parent_rejects_correction (test_translate.PipelineCase.test_audit_locked_parent_rejects_correction) ... ok
+test_audit_stale_hash_rejected (test_translate.PipelineCase.test_audit_stale_hash_rejected) ... ok
+test_cache_reuses_valid_response_and_reapplies_glossary (test_translate.PipelineCase.test_cache_reuses_valid_response_and_reapplies_glossary) ... ok
+test_cancellation_during_request_does_not_commit_content (test_translate.PipelineCase.test_cancellation_during_request_does_not_commit_content) ... ok
+test_configured_daily_quota_is_shared_and_persisted (test_translate.PipelineCase.test_configured_daily_quota_is_shared_and_persisted) ... ok
+test_context_delta_checkpoint_is_provisional_and_reused (test_translate.PipelineCase.test_context_delta_checkpoint_is_provisional_and_reused) ... ok
+test_crash_lease_recovery_and_stale_worker_rejected (test_translate.PipelineCase.test_crash_lease_recovery_and_stale_worker_rejected) ... ok
+test_duplicate_worker_cannot_claim_run (test_translate.PipelineCase.test_duplicate_worker_cannot_claim_run) ... ok
+test_excel_source_cannot_execute_formula (test_translate.PipelineCase.test_excel_source_cannot_execute_formula) ... ok
+test_fatal_auth_stops_without_three_content_retries (test_translate.PipelineCase.test_fatal_auth_stops_without_three_content_retries) ... ok
+test_full_translation_audit_and_exports (test_translate.PipelineCase.test_full_translation_audit_and_exports) ... ok
+test_glossary_cannot_be_undone_by_audit (test_translate.PipelineCase.test_glossary_cannot_be_undone_by_audit) ... ok
+test_input_budget_split_or_review_never_silently_truncates (test_translate.PipelineCase.test_input_budget_split_or_review_never_silently_truncates) ... ok
+test_missing_output_ids_never_marked_complete (test_translate.PipelineCase.test_missing_output_ids_never_marked_complete) ... ok
+test_pause_checkpoint_and_resume_without_repeating_finished_targets (test_translate.PipelineCase.test_pause_checkpoint_and_resume_without_repeating_finished_targets) ... ok
+test_poll_recovers_expired_lease_without_a_second_restart (test_translate.PipelineCase.test_poll_recovers_expired_lease_without_a_second_restart) ... ok
+test_qa_unknown_requires_explicit_partial (test_translate.PipelineCase.test_qa_unknown_requires_explicit_partial) ... ok
+test_quota_wait_has_no_placeholder_and_resumes (test_translate.PipelineCase.test_quota_wait_has_no_placeholder_and_resumes) ... ok
+test_request_larger_than_token_cap_is_not_an_endless_quota_wait (test_translate.PipelineCase.test_request_larger_than_token_cap_is_not_an_endless_quota_wait) ... ok
+test_result_and_context_commit_is_atomic (test_translate.PipelineCase.test_result_and_context_commit_is_atomic) ... ok
+test_retry_audit_retains_old_revision_history (test_translate.PipelineCase.test_retry_audit_retains_old_revision_history) ... ok
+test_retry_only_invalid_tasks_preserves_completed_work (test_translate.PipelineCase.test_retry_only_invalid_tasks_preserves_completed_work) ... ok
+test_same_local_block_ids_in_two_books_do_not_collide (test_translate.PipelineCase.test_same_local_block_ids_in_two_books_do_not_collide) ... ok
+test_truncation_splits_request_and_retries_smaller_targets (test_translate.PipelineCase.test_truncation_splits_request_and_retries_smaller_targets) ... ok
+test_free_only_requires_explicit_safe_configuration (test_translate.ProviderTests.test_free_only_requires_explicit_safe_configuration) ... ok
+test_gemini_payload_and_usage_mapping (test_translate.ProviderTests.test_gemini_payload_and_usage_mapping) ... ok
+test_http_auth_error_does_not_log_secret (test_translate.ProviderTests.test_http_auth_error_does_not_log_secret) ... ok
+test_missing_key_never_makes_request (test_translate.ProviderTests.test_missing_key_never_makes_request) ... ok
+test_end_to_end_ui_api_translation_audit_review_download (test_translation_api.APITests.test_end_to_end_ui_api_translation_audit_review_download) ... ok
+test_invalid_source_path_and_free_profile_fail_closed (test_translation_api.APITests.test_invalid_source_path_and_free_profile_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.658s
+
+OK

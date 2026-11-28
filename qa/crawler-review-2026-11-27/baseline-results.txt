@@ -1,0 +1,27 @@
+test_author_note_is_cut (test_crawl_core.TestCleanSplit.test_author_note_is_cut) ... ok
+test_blocks_never_cross_chapter (test_crawl_core.TestCleanSplit.test_blocks_never_cross_chapter) ... ok
+test_noise_and_volume_removed (test_crawl_core.TestCleanSplit.test_noise_and_volume_removed) ... ok
+test_repeated_heading_across_pages_is_one_chapter (test_crawl_core.TestCleanSplit.test_repeated_heading_across_pages_is_one_chapter) ... ok
+test_config_follows_toc_and_builds_chapter_urls (test_crawl_core.TestConfigAdapter.test_config_follows_toc_and_builds_chapter_urls) ... ok
+test_ancestor_wrapper_is_not_picked (test_crawl_core.TestExtract.test_ancestor_wrapper_is_not_picked) ... ok
+test_base64_document_writeln (test_crawl_core.TestExtract.test_base64_document_writeln) ... ok
+test_latest_preview_does_not_steal_full_toc_order (test_crawl_core.TestToc.test_latest_preview_does_not_steal_full_toc_order) ... ok
+test_newest_first_is_reversed (test_crawl_core.TestToc.test_newest_first_is_reversed) ... ok
+test_onclick_js_toc_uses_sample_url (test_crawl_core.TestToc.test_onclick_js_toc_uses_sample_url) ... ok
+test_toc_link_followed_when_only_latest_chapters (test_crawl_core.TestToc.test_toc_link_followed_when_only_latest_chapters) ... ok
+test_volume_reset_keeps_distinct_urls (test_crawl_core.TestToc.test_volume_reset_keeps_distinct_urls) ... ok
+test_gap_reported_as_summary (test_crawl_core.TestValidate.test_gap_reported_as_summary) ... ok
+test_num_reset_is_warning_not_error (test_crawl_core.TestValidate.test_num_reset_is_warning_not_error) ... ok
+test_config_paginated_toc (test_pipeline.DiscoveryTests.test_config_paginated_toc) ... ok
+test_one_page_book (test_pipeline.DiscoveryTests.test_one_page_book) ... ok
+test_cached_gbk_decodes_identically (test_pipeline.PipelineTests.test_cached_gbk_decodes_identically) ... ok
+test_embedded_heading_ends_author_note_across_page_labels (test_pipeline.PipelineTests.test_embedded_heading_ends_author_note_across_page_labels) ... ok
+test_failed_page_produces_failed_job_with_reviewable_export (test_pipeline.PipelineTests.test_failed_page_produces_failed_job_with_reviewable_export) ... ok
+test_pause_then_resume_does_not_fetch_completed_page (test_pipeline.PipelineTests.test_pause_then_resume_does_not_fetch_completed_page) ... ok
+test_recovery_preserves_done_tasks_and_config_snapshot (test_pipeline.PipelineTests.test_recovery_preserves_done_tasks_and_config_snapshot) ... ok
+test_subpage_relative_urls_use_current_page (test_pipeline.PipelineTests.test_subpage_relative_urls_use_current_page) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.124s
+
+OK

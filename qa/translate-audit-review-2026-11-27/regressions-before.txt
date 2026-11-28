@@ -1,0 +1,209 @@
+test_glossary_replacement_group_is_checked_at_configuration (test_translation_review.ConfigAndShapeTests.test_glossary_replacement_group_is_checked_at_configuration) ... FAIL
+test_infinite_retry_after_is_not_a_permanent_unserializable_deadline (test_translation_review.ConfigAndShapeTests.test_infinite_retry_after_is_not_a_permanent_unserializable_deadline) ... FAIL
+test_openrouter_uses_its_own_key_by_default (test_translation_review.ConfigAndShapeTests.test_openrouter_uses_its_own_key_by_default) ... FAIL
+test_optional_metadata_wrong_top_level_is_rejected_without_exception (test_translation_review.ConfigAndShapeTests.test_optional_metadata_wrong_top_level_is_rejected_without_exception) ... ERROR
+test_bad_patch_type_is_a_validation_error_not_worker_crash (test_translation_review.JourneyCase.test_bad_patch_type_is_a_validation_error_not_worker_crash) ... ERROR
+test_docx_line_break_inside_paragraph_survives_as_word_break (test_translation_review.JourneyCase.test_docx_line_break_inside_paragraph_survives_as_word_break) ... FAIL
+test_glossary_configuration_error_does_not_consume_three_generations (test_translation_review.JourneyCase.test_glossary_configuration_error_does_not_consume_three_generations) ... FAIL
+test_invalid_glossary_priority_rejected_before_a_generation (test_translation_review.JourneyCase.test_invalid_glossary_priority_rejected_before_a_generation) ... FAIL
+test_manager_does_not_leave_resumed_job_queued_without_a_worker (test_translation_review.JourneyCase.test_manager_does_not_leave_resumed_job_queued_without_a_worker) ... ERROR
+test_optional_bad_delta_cannot_crash_or_discard_valid_translation (test_translation_review.JourneyCase.test_optional_bad_delta_cannot_crash_or_discard_valid_translation) ... ERROR
+test_pause_cannot_erase_provider_cooldown (test_translation_review.JourneyCase.test_pause_cannot_erase_provider_cooldown) ... FAIL
+test_plan_can_explain_too_small_input_budget_without_calling_model (test_translation_review.JourneyCase.test_plan_can_explain_too_small_input_budget_without_calling_model) ... ERROR
+test_plan_returns_checkpoint_not_recomputed_context (test_translation_review.JourneyCase.test_plan_returns_checkpoint_not_recomputed_context) ... FAIL
+test_retry_export_remains_a_draft_until_work_is_finished (test_translation_review.JourneyCase.test_retry_export_remains_a_draft_until_work_is_finished) ... FAIL
+test_retry_only_problem_unit_does_not_require_unlocking_good_sibling (test_translation_review.JourneyCase.test_retry_only_problem_unit_does_not_require_unlocking_good_sibling) ... ERROR
+test_successful_retry_clears_old_unresolved_context_and_keeps_history (test_translation_review.JourneyCase.test_successful_retry_clears_old_unresolved_context_and_keeps_history) ... ok
+test_summary_and_state_poll_do_not_load_the_whole_story_in_python (test_translation_review.JourneyCase.test_summary_and_state_poll_do_not_load_the_whole_story_in_python) ... FAIL
+
+======================================================================
+ERROR: test_optional_metadata_wrong_top_level_is_rejected_without_exception (test_translation_review.ConfigAndShapeTests.test_optional_metadata_wrong_top_level_is_rejected_without_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 164, in test_optional_metadata_wrong_top_level_is_rejected_without_exception
+    accepted,rejected=validate_deltas({'not':'a list'},[],8)
+                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "./noveltranslate/core.py", line 421, in validate_deltas
+    raise Invalid("Invalid/excessive context_delta")
+noveltranslate.core.Invalid: Invalid/excessive context_delta
+
+======================================================================
+ERROR: test_bad_patch_type_is_a_validation_error_not_worker_crash (test_translation_review.JourneyCase.test_bad_patch_type_is_a_validation_error_not_worker_crash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 100, in test_bad_patch_type_is_a_validation_error_not_worker_crash
+    with self.assertRaises(Invalid):audit_results(reply,targets,Glossary(),Settings())
+                                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./noveltranslate/engine.py", line 238, in audit_results
+    if not isinstance(patch, dict) or patch.get("unit_id") not in by_id:
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
+
+======================================================================
+ERROR: test_manager_does_not_leave_resumed_job_queued_without_a_worker (test_translation_review.JourneyCase.test_manager_does_not_leave_resumed_job_queued_without_a_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 125, in test_manager_does_not_leave_resumed_job_queued_without_a_worker
+    with self.assertRaises(Invalid):manager.control(rid,'resume')
+                                    ^^^^^^^^^^^^^^^
+AttributeError: 'Manager' object has no attribute 'control'
+
+======================================================================
+ERROR: test_optional_bad_delta_cannot_crash_or_discard_valid_translation (test_translation_review.JourneyCase.test_optional_bad_delta_cannot_crash_or_discard_valid_translation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 90, in test_optional_bad_delta_cannot_crash_or_discard_valid_translation
+    self.fake.hook=bad_delta;rid=self.create();self.engine.run(rid)
+                                               ~~~~~~~~~~~~~~~^^^^^
+  File "./noveltranslate/engine.py", line 494, in run
+    results, deltas = (
+                      ~
+    ...<2 lines>...
+        else audit_results
+        ~~~~~~~~~~~~~~~~~~
+    )(reply, current["payload"], glossary, settings)
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./noveltranslate/engine.py", line 192, in translate_results
+    deltas, rejected = validate_deltas(
+                       ~~~~~~~~~~~~~~~^
+        data["context_delta"], targets, settings.max_delta
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "./noveltranslate/core.py", line 448, in validate_deltas
+    if not isinstance(evidence, dict) or evidence.get("unit_id") not in by_id:
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
+
+======================================================================
+ERROR: test_plan_can_explain_too_small_input_budget_without_calling_model (test_translation_review.JourneyCase.test_plan_can_explain_too_small_input_budget_without_calling_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 114, in test_plan_can_explain_too_small_input_budget_without_calling_model
+    plan=self.engine.preview(rid)
+  File "./noveltranslate/engine.py", line 343, in preview
+    request = request_for(self.store, run, json.loads(row[0]))
+  File "./noveltranslate/engine.py", line 129, in request_for
+    raise OutputLimit("INPUT_BUDGET_EXCEEDED")
+noveltranslate.engine.OutputLimit: INPUT_BUDGET_EXCEEDED
+
+======================================================================
+ERROR: test_retry_only_problem_unit_does_not_require_unlocking_good_sibling (test_translation_review.JourneyCase.test_retry_only_problem_unit_does_not_require_unlocking_good_sibling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 51, in test_retry_only_problem_unit_does_not_require_unlocking_good_sibling
+    self.store.control(aid,'retry_failed');self.engine.run(aid)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "./noveltranslate/store.py", line 360, in control
+    raise Invalid(
+        "Unlock reviewed revisions before retrying their task"
+    )
+noveltranslate.core.Invalid: Unlock reviewed revisions before retrying their task
+
+======================================================================
+FAIL: test_glossary_replacement_group_is_checked_at_configuration (test_translation_review.ConfigAndShapeTests.test_glossary_replacement_group_is_checked_at_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 168, in test_glossary_replacement_group_is_checked_at_configuration
+    with self.assertRaises(Invalid):Glossary([{'id':'broken','regex':True,'pattern':'(a)','replacement':r'\2'}])
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_infinite_retry_after_is_not_a_permanent_unserializable_deadline (test_translation_review.ConfigAndShapeTests.test_infinite_retry_after_is_not_a_permanent_unserializable_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 161, in test_infinite_retry_after_is_not_a_permanent_unserializable_deadline
+    self.assertIsNone(_retry_seconds('inf'))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: inf is not None
+
+======================================================================
+FAIL: test_openrouter_uses_its_own_key_by_default (test_translation_review.ConfigAndShapeTests.test_openrouter_uses_its_own_key_by_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 158, in test_openrouter_uses_its_own_key_by_default
+    self.assertEqual(Profile(kind='openrouter',model='model:free').key_env,'OPENROUTER_API_KEY')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'GEMINI_API_KEY' != 'OPENROUTER_API_KEY'
+- GEMINI_API_KEY
++ OPENROUTER_API_KEY
+
+
+======================================================================
+FAIL: test_docx_line_break_inside_paragraph_survives_as_word_break (test_translation_review.JourneyCase.test_docx_line_break_inside_paragraph_survives_as_word_break)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 153, in test_docx_line_break_inside_paragraph_survives_as_word_break
+    self.assertTrue(doc.findall('.//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}br'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_glossary_configuration_error_does_not_consume_three_generations (test_translation_review.JourneyCase.test_glossary_configuration_error_does_not_consume_three_generations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 77, in test_glossary_configuration_error_does_not_consume_three_generations
+    self.assertEqual(len(self.fake.calls),1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 1
+
+======================================================================
+FAIL: test_invalid_glossary_priority_rejected_before_a_generation (test_translation_review.JourneyCase.test_invalid_glossary_priority_rejected_before_a_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 69, in test_invalid_glossary_priority_rejected_before_a_generation
+    with self.assertRaises(Invalid):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_pause_cannot_erase_provider_cooldown (test_translation_review.JourneyCase.test_pause_cannot_erase_provider_cooldown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 33, in test_pause_cannot_erase_provider_cooldown
+    self.assertEqual(self.store.run(rid)['retry_at'],deadline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1795771047.38517
+
+======================================================================
+FAIL: test_plan_returns_checkpoint_not_recomputed_context (test_translation_review.JourneyCase.test_plan_returns_checkpoint_not_recomputed_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 109, in test_plan_returns_checkpoint_not_recomputed_context
+    self.assertEqual(result['request'],request)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'pro[1365 chars]e': '', 'source_after': ''}, 'max_context_delt[940 chars]8192} != {'pro[1365 chars]e': 'CHECKPOINT MARKER', 'source_after': ''}, [957 chars]8192}
+Diff is 5433 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_retry_export_remains_a_draft_until_work_is_finished (test_translation_review.JourneyCase.test_retry_export_remains_a_draft_until_work_is_finished)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 64, in test_retry_export_remains_a_draft_until_work_is_finished
+    with self.assertRaises(Invalid):export_run(self.store,rid,self.root/'old-as-final.txt')
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_summary_and_state_poll_do_not_load_the_whole_story_in_python (test_translation_review.JourneyCase.test_summary_and_state_poll_do_not_load_the_whole_story_in_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 142, in test_summary_and_state_poll_do_not_load_the_whole_story_in_python
+    summary=self.store.summary(rid)
+  File "./noveltranslate/store.py", line 243, in summary
+    run = self.run(run_id)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+AssertionError: full run loaded
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.380s
+
+FAILED (failures=10, errors=6)

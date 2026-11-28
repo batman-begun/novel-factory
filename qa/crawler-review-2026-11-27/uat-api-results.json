@@ -1,0 +1,73 @@
+[
+  {
+    "scenario": "UAT06_paywall_not_story",
+    "pass": false,
+    "evidence": {
+      "job": "18e5ca59b3fd",
+      "state": "done",
+      "chapters": 6
+    }
+  },
+  {
+    "scenario": "UAT07_single_reader_not_full_book",
+    "pass": false,
+    "evidence": {
+      "job": "d28fbf3075b0",
+      "state": "done",
+      "chapters": 1,
+      "template": "generic-single"
+    }
+  },
+  {
+    "scenario": "UAT03_download_reopens",
+    "pass": true,
+    "evidence": {
+      "bytes": 12643,
+      "sheets": [
+        "blocks",
+        "segments",
+        "chapters",
+        "glossary",
+        "qa",
+        "readme"
+      ],
+      "chapters": 6
+    }
+  },
+  {
+    "scenario": "UAT05_cancel",
+    "pass": true,
+    "evidence": {
+      "job": "9f7de134766c"
+    }
+  },
+  {
+    "scenario": "UAT11_invalid_url_rejected",
+    "pass": false,
+    "evidence": {
+      "accepted": "this is not a URL",
+      "state": "queued"
+    }
+  },
+  {
+    "scenario": "UAT08_reconnect_resume_after_recovery",
+    "pass": false,
+    "evidence": {
+      "job": "6d9149cecacd",
+      "state": "failed",
+      "pages_done": 1,
+      "pages_total": 6,
+      "error": "QA_FAILED: MISSING_PAGES: [2, 3, 4, 5, 6] (n=5)"
+    }
+  },
+  {
+    "scenario": "UAT12_old_active_job_visible_and_deduplicated",
+    "pass": false,
+    "evidence": {
+      "old_job": "8a7be5d0943e",
+      "listed_count": 50,
+      "old_visible": false,
+      "new_job": "82e4fc167f90"
+    }
+  }
+]

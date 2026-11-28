@@ -1,0 +1,26 @@
+{
+  "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "openpyxl": "3.1.5",
+    "lxml": "6.1.3",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "cssselect": "1.6.0"
+  },
+  "files": {
+    "novelcrawl/fetch.py": "3a84d850205e4d2e0a3badcbc326375d2a5a7320962bf0e50fe08c89e1990ffc",
+    "novelcrawl/db.py": "568f8339cce7a41b102f9f6fdfa2fc31a15730da119829208c85c4f9749e9596",
+    "novelcrawl/server.py": "7a495eb17b22fa8a94c153c320d37a4f1f26b6f5d70302f7377871396c40f1dd",
+    "novelcrawl/export_xlsx.py": "570b5a674b579333228c119087f609fc10a27f700e39277a0a9f94b439cb544f",
+    "novelcrawl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "novelcrawl/validate.py": "c2110fe98a18c47aa619c53e81ddc9b184f20468068c718b584ad6fe2a866044",
+    "novelcrawl/sources.py": "a8681f6af7a0f46924e12171c338c07f2056eb42e670fd9f1023799b9f147b16",
+    "novelcrawl/pipeline.py": "23ab3c87454a6de0cbdd82d5b9bf3bdd20980e6308dc57fc53fd1218ee7ba4db",
+    "novelcrawl/adapter_52shuku.py": "8caf21e8e5f9d250db0283c0a6fc5a9f1d55006f07e61ac3ece316f7f1263d5f",
+    "novelcrawl/text.py": "b811f07a0d9aba5068dac3d29b8c3f6c8a3cdd7803ca6f2c8cc1a77daf70a50a",
+    "novelcrawl/run_d0.py": "42f48cd71755766c0b74b6368cfc3959ef2b0932cc17cb268c85f4d2ad6c74d7",
+    "novelcrawl/__main__.py": "ad938d02e98921919854c849eaf06d251972006a7441855695c20eeed1ff48b3",
+    "novelcrawl/static/index.html": "b8ada1e7d1e59cd4137abc5f1af778e7033e4b042bec7435e6e09b6677d2523e"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "8a3d7392eadd",
+  "url": "http://127.0.0.1:18871/book/slow",
+  "template": "config",
+  "title": "测试作品slow",
+  "author": "测试作者",
+  "status_note": "完结",
+  "state": "crawling",
+  "error": null,
+  "pages_total": 12,
+  "pages_done": 4,
+  "chapters": 0,
+  "chars": 0,
+  "xlsx_path": null,
+  "created_at": 1795755473.347944,
+  "updated_at": 1795755498.936386,
+  "stats": {
+    "done": 4,
+    "pending": 8
+  }
+}

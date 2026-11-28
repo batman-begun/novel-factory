@@ -1,0 +1,44 @@
+[
+  {
+    "ordinal": 1,
+    "url": "http://127.0.0.1:18871/chapter/flaky/1.html",
+    "state": "done",
+    "attempts": 0,
+    "error": null
+  },
+  {
+    "ordinal": 2,
+    "url": "http://127.0.0.1:18871/chapter/flaky/2.html",
+    "state": "failed",
+    "attempts": 3,
+    "error": "circuit open for 127.0.0.1:18871, retry in 900s"
+  },
+  {
+    "ordinal": 3,
+    "url": "http://127.0.0.1:18871/chapter/flaky/3.html",
+    "state": "failed",
+    "attempts": 3,
+    "error": "circuit open for 127.0.0.1:18871, retry in 900s"
+  },
+  {
+    "ordinal": 4,
+    "url": "http://127.0.0.1:18871/chapter/flaky/4.html",
+    "state": "failed",
+    "attempts": 3,
+    "error": "circuit open for 127.0.0.1:18871, retry in 900s"
+  },
+  {
+    "ordinal": 5,
+    "url": "http://127.0.0.1:18871/chapter/flaky/5.html",
+    "state": "failed",
+    "attempts": 3,
+    "error": "circuit open for 127.0.0.1:18871, retry in 900s"
+  },
+  {
+    "ordinal": 6,
+    "url": "http://127.0.0.1:18871/chapter/flaky/6.html",
+    "state": "failed",
+    "attempts": 3,
+    "error": "circuit open for 127.0.0.1:18871, retry in 900s"
+  }
+]

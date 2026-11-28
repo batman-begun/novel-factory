@@ -1,0 +1,53 @@
+test_CR01_mixed_direct_and_p_text_is_lossless (regression.ReviewTests.test_CR01_mixed_direct_and_p_text_is_lossless)
+CR01: direct text and tails must survive alongside >=3 p elements. ... ok
+test_CR02_entities_are_decoded (regression.ReviewTests.test_CR02_entities_are_decoded)
+CR02: <br>-based fallback must decode HTML entities. ... ok
+test_CR03_mixed_payload_and_visible_prose_survive (regression.ReviewTests.test_CR03_mixed_payload_and_visible_prose_survive)
+CR03: decoded JS payload must not replace unrelated visible prose. ... ok
+test_CR04_noise_filter_does_not_delete_real_dialogue (regression.ReviewTests.test_CR04_noise_filter_does_not_delete_real_dialogue)
+CR04: real dialogue containing ad-like text must not be deleted. ... ok
+test_CR05_extra_heading_requires_structural_boundary (regression.ReviewTests.test_CR05_extra_heading_requires_structural_boundary)
+CR05: prose beginning 尾声 is not automatically an extra chapter. ... ok
+test_CR06_digit_by_digit_chinese_numerals (regression.ReviewTests.test_CR06_digit_by_digit_chinese_numerals)
+CR06: Chinese digit sequence 一〇一 should mean 101. ... ok
+test_CR07_short_descending_toc_is_ordered (regression.ReviewTests.test_CR07_short_descending_toc_is_ordered)
+CR07: 5 chapter newest-first TOC must still start at chapter 1. ... ok
+test_CR08_descending_paginated_toc_is_globally_ordered (regression.ReviewTests.test_CR08_descending_paginated_toc_is_globally_ordered)
+CR08: sort entire paginated TOC, not each page separately. ... ok
+test_CR09_linear_reader_keeps_current_body_page (regression.ReviewTests.test_CR09_linear_reader_keeps_current_body_page)
+CR09: current linear-reader page containing prose must be retained. ... ok
+test_CR10_pagination_cycle_is_not_success (regression.ReviewTests.test_CR10_pagination_cycle_is_not_success)
+CR10: cycle in a next-page chain must report incomplete rather than done. ... ok
+test_CR11_last_task_without_heading_is_detected (regression.ReviewTests.test_CR11_last_task_without_heading_is_detected)
+CR11: 2 chapter tasks must not silently merge into 1 successful chapter. ... ok
+test_CR12_duplicate_content_is_flagged (regression.ReviewTests.test_CR12_duplicate_content_is_flagged)
+CR12: identical chapter bodies across distinct titles should raise a flag. ... ok
+test_CR13_paywall_placeholder_not_accepted_as_story (regression.ReviewTests.test_CR13_paywall_placeholder_not_accepted_as_story)
+CR13: 200-OK login/payment placeholder is not a successfully crawled chapter. ... ok
+test_CR14_title_cannot_escape_books_directory (regression.ReviewTests.test_CR14_title_cannot_escape_books_directory)
+CR14: source title must never become path traversal in output paths. ... ok
+test_CR15_resume_recovers_missing_done_artifact (regression.ReviewTests.test_CR15_resume_recovers_missing_done_artifact)
+CR15: missing artifact of a done task must be refetched by resume. ... ok
+test_CR16_broken_cache_does_not_permanently_poison_url (regression.ReviewTests.test_CR16_broken_cache_does_not_permanently_poison_url)
+CR16: corrupt gzip cache should invalidate/refetch, not fail before network. ... ok
+test_CR17_open_primary_breaker_can_use_mirror (regression.ReviewTests.test_CR17_open_primary_breaker_can_use_mirror)
+CR17: open breaker for primary should still allow healthy mirror. ... ok
+test_CR18_big5_without_charset_is_not_garbled (regression.ReviewTests.test_CR18_big5_without_charset_is_not_garbled)
+CR18: valid Big5 with missing charset must not be guessed as GB18030. ... ok
+test_CR19_xlsx_source_is_text_not_formula (regression.ReviewTests.test_CR19_xlsx_source_is_text_not_formula)
+CR19: source starting with = must stay literal in XLSX. ... ok
+test_CR20_export_provenance_is_actual_origin (regression.ReviewTests.test_CR20_export_provenance_is_actual_origin)
+CR20: a non-52shuku crawl must not be labelled 52shuku. ... ok
+test_CR21_explicit_content_selector_should_not_silently_fallback (regression.ReviewTests.test_CR21_explicit_content_selector_should_not_silently_fallback)
+CR21: broken explicit selector must not silently extract another container. ... ok
+test_CR22_legado_nested_link_accessor_works (regression.ReviewTests.test_CR22_legado_nested_link_accessor_works)
+CR22: supported CSS chapterUrl a@href must work on selected li wrappers. ... ok
+test_CR23_generic_toc_excludes_unrelated_sidebar (regression.ReviewTests.test_CR23_generic_toc_excludes_unrelated_sidebar)
+CR23: unrelated sidebar chapter links must not join selected book TOC. ... ok
+test_control_failed_fetch_not_done (regression.ReviewTests.test_control_failed_fetch_not_done) ... ok
+test_control_normal_config_job (regression.ReviewTests.test_control_normal_config_job) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 9.352s
+
+OK

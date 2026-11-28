@@ -1,0 +1,72 @@
+[
+  {
+    "scenario": "UAT06_paywall_not_story",
+    "pass": true,
+    "evidence": {
+      "job": "0fff7a412740",
+      "state": "failed",
+      "chapters": 5
+    }
+  },
+  {
+    "scenario": "UAT07_single_reader_not_full_book",
+    "pass": true,
+    "evidence": {
+      "job": "7f3d7c4dd868",
+      "state": "partial",
+      "chapters": 1,
+      "template": "generic-single"
+    }
+  },
+  {
+    "scenario": "UAT03_download_reopens",
+    "pass": true,
+    "evidence": {
+      "bytes": 12856,
+      "sheets": [
+        "blocks",
+        "segments",
+        "chapters",
+        "glossary",
+        "qa",
+        "readme"
+      ],
+      "chapters": 6
+    }
+  },
+  {
+    "scenario": "UAT05_cancel",
+    "pass": true,
+    "evidence": {
+      "job": "3e67be8ded7d"
+    }
+  },
+  {
+    "scenario": "UAT11_invalid_url_rejected",
+    "pass": true,
+    "evidence": {
+      "status": 422
+    }
+  },
+  {
+    "scenario": "UAT08_reconnect_resume_after_recovery",
+    "pass": true,
+    "evidence": {
+      "job": "0ca8c94ec4cf",
+      "state": "done",
+      "pages_done": 6,
+      "pages_total": 6,
+      "error": null
+    }
+  },
+  {
+    "scenario": "UAT12_old_active_job_visible_and_deduplicated",
+    "pass": true,
+    "evidence": {
+      "old_job": "d549d44cc9a9",
+      "listed_count": 57,
+      "old_visible": true,
+      "new_job": "d549d44cc9a9"
+    }
+  }
+]

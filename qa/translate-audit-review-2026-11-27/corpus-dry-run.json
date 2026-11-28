@@ -1,0 +1,127 @@
+{
+  "model_calls": 0,
+  "network_calls": 0,
+  "snapshot_count": 5,
+  "accepted": 4,
+  "rejected": 1,
+  "note": "Several paths contain revisions/copies of the same books; counts are per snapshot.",
+  "snapshots": [
+    {
+      "source": "data/books/夺走龙傲天渣男的一切-快穿",
+      "status": "accepted",
+      "source_hashes": {
+        "segments.jsonl": "ebbe04b41db1210ae84ff3202d4831ccf2d052a4c0c6b87370840cbd5c51ede8",
+        "blocks.jsonl": "b300397983f2692e88256833b1520f83c14d499d197f964c3feaba0365c92f23",
+        "chapters.jsonl": "2ebf50226ea2f2bcb1f3b1a664365302d07604dafa23af4ee3e9af7b3d29461c"
+      },
+      "snapshot_id": "7e8b06bee6e61a415a58dbf8c5289843",
+      "quality": {
+        "status": "unknown",
+        "errors": [],
+        "warnings": [],
+        "completeness": "unreported",
+        "full_book_verified": false
+      },
+      "partial": true,
+      "chapters": 127,
+      "body_paragraphs": 13001,
+      "body_characters": 495388,
+      "target_count": 2253,
+      "next_plan_problems": [],
+      "reconstruction_exact": true,
+      "sources_unchanged": true,
+      "summary_and_last_review_page_seconds": 0.0865,
+      "elapsed_seconds": 0.4367
+    },
+    {
+      "source": "data2/books/夺走龙傲天渣男的一切-快穿",
+      "status": "accepted",
+      "source_hashes": {
+        "segments.jsonl": "1364cff87c847016417ba6e531b56aea842958ff8094263bd317a99be3f9fddb",
+        "blocks.jsonl": "21861fc85883574979867a0665d9c1edd5df4c0cee52ad53df0559199243ce94",
+        "chapters.jsonl": "f2bcfa89fe099c5b0d2eb078c204ce26e98d0b119af2f7d6c75dfc5134554ca6"
+      },
+      "snapshot_id": "cc19c7d6f6dd8d73e1e4534bac222eef",
+      "quality": {
+        "status": "unknown",
+        "errors": [],
+        "warnings": [],
+        "completeness": "unreported",
+        "full_book_verified": false
+      },
+      "partial": true,
+      "chapters": 127,
+      "body_paragraphs": 13158,
+      "body_characters": 494917,
+      "target_count": 2260,
+      "next_plan_problems": [],
+      "reconstruction_exact": true,
+      "sources_unchanged": true,
+      "summary_and_last_review_page_seconds": 0.0895,
+      "elapsed_seconds": 0.4518
+    },
+    {
+      "source": "data2/books/夺走龙傲天渣男的一切-快穿-bbcdfd5d0c76",
+      "status": "accepted",
+      "source_hashes": {
+        "qa.json": "b60e08e84e05f4aab313e8462db1ab74c5c54e7afd9f6036dc3520ed9a28a772",
+        "segments.jsonl": "1364cff87c847016417ba6e531b56aea842958ff8094263bd317a99be3f9fddb",
+        "blocks.jsonl": "21861fc85883574979867a0665d9c1edd5df4c0cee52ad53df0559199243ce94",
+        "chapters.jsonl": "f2bcfa89fe099c5b0d2eb078c204ce26e98d0b119af2f7d6c75dfc5134554ca6"
+      },
+      "snapshot_id": "5fa76b4af0bf2871b20e178ee77a322c",
+      "quality": {
+        "status": "checked",
+        "errors": [],
+        "warnings": [
+          "LEN_OUTLIERS: [(48, 10334), (88, 11512)] — chương dài/ngắn bất thường, có thể do nguồn gộp chương. KHÔNG tự sửa; đối chiếu nguồn khác."
+        ],
+        "completeness": "unreported",
+        "full_book_verified": false
+      },
+      "partial": false,
+      "chapters": 127,
+      "body_paragraphs": 13158,
+      "body_characters": 494917,
+      "target_count": 2260,
+      "next_plan_problems": [],
+      "reconstruction_exact": true,
+      "sources_unchanged": true,
+      "summary_and_last_review_page_seconds": 0.0941,
+      "elapsed_seconds": 0.4989
+    },
+    {
+      "source": "data5/books/小青梅",
+      "status": "accepted",
+      "source_hashes": {
+        "segments.jsonl": "9a12e9ed92d43b7ff8ebdafa4b9777cdac243bec46d129f66e74a966c53f33c5",
+        "blocks.jsonl": "ae42eededfa6de7546191ce0a9339826cf0cf0878caf5f01fba053bcdc74cdba",
+        "chapters.jsonl": "66ad9637b8e164dc9d40b0e8ee2718d33932427272ba77e17fb83f8c50b92f26"
+      },
+      "snapshot_id": "33ba0beecc49e5e793693c2cf453ea71",
+      "quality": {
+        "status": "unknown",
+        "errors": [],
+        "warnings": [],
+        "completeness": "unreported",
+        "full_book_verified": false
+      },
+      "partial": true,
+      "chapters": 89,
+      "body_paragraphs": 6530,
+      "body_characters": 151375,
+      "target_count": 965,
+      "next_plan_problems": [],
+      "reconstruction_exact": true,
+      "sources_unchanged": true,
+      "summary_and_last_review_page_seconds": 0.0393,
+      "elapsed_seconds": 0.1983
+    },
+    {
+      "source": "data5/books/小青梅-e3189cd938c0",
+      "status": "rejected",
+      "error": "Source has chapters without body blocks",
+      "sources_unchanged": true
+    }
+  ]
+}

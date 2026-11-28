@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-28",
+  "python": "3.14.5",
+  "mode": "fresh temporary data root, real shipped server, loopback HTTP only",
+  "routes": {
+    "/": {
+      "status": 200,
+      "bytes": 14576
+    },
+    "/translate": {
+      "status": 200,
+      "bytes": 15483
+    },
+    "/api/jobs": {
+      "status": 200,
+      "bytes": 2
+    },
+    "/api/translation/books": {
+      "status": 200,
+      "bytes": 2
+    },
+    "/api/translation/runs": {
+      "status": 200,
+      "bytes": 2
+    }
+  },
+  "external_model_calls": 0
+}

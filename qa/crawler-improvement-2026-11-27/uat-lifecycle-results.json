@@ -1,0 +1,39 @@
+[
+  {
+    "scenario": "pause_is_stable",
+    "passed": true,
+    "evidence": {
+      "job": "520d155d3e7c",
+      "done": 3
+    }
+  },
+  {
+    "scenario": "resume_keeps_done_artifacts",
+    "passed": true,
+    "evidence": {
+      "state": "done",
+      "pages": 12,
+      "preserved": 3
+    }
+  },
+  {
+    "scenario": "sigkill_startup_recovery",
+    "passed": true,
+    "evidence": {
+      "state": "interrupted",
+      "done": 2
+    }
+  },
+  {
+    "scenario": "restart_repairs_missing_and_corrupt_checkpoints",
+    "passed": true,
+    "evidence": {
+      "state": "done",
+      "pages": 12,
+      "repaired": [
+        "00001.json",
+        "00002.json"
+      ]
+    }
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "normal": {
+    "toolIcon": {
+      "_tag": "website",
+      "pageUrl": "http://localhost:18870/"
+    },
+    "value": {
+      "jobs": [
+        {
+          "author": "测试作者",
+          "chapters": 6,
+          "chars": 4830,
+          "created_at": 1795755442.782979,
+          "error": null,
+          "id": "f63fb6af47a9",
+          "pages_done": 6,
+          "pages_total": 6,
+          "state": "done",
+          "stats": {
+            "done": 6
+          },
+          "status_note": "完结",
+          "template": "config",
+          "title": "测试作品normal",
+          "updated_at": 1795755444.021633,
+          "url": "http://127.0.0.1:18871/book/normal",
+          "xlsx_path": "./qa/crawler-review-2026-11-27/runtime/data/books/测试作品normal-f63fb6af47a9/测试作品normal.xlsx"
+        }
+      ],
+      "ui": "测试作品normal\tconfig\t6/6\n\t6\tdone\txlsx"
+    }
+  },
+  "selector_failure": {
+    "toolIcon": {
+      "_tag": "website",
+      "pageUrl": "http://localhost:18870/"
+    },
+    "value": {
+      "errors": [
+        "Uncaught TypeError: Cannot set properties of null (setting 'value')"
+      ],
+      "tocAfterClick": ""
+    }
+  },
+  "after_restart": {
+    "toolIcon": {
+      "_tag": "website",
+      "pageUrl": "http://localhost:18870/"
+    },
+    "value": {
+      "jobs": [
+        {
+          "author": "测试作者",
+          "chapters": 0,
+          "chars": 0,
+          "created_at": 1795755473.347944,
+          "error": null,
+          "id": "8a3d7392eadd",
+          "pages_done": 4,
+          "pages_total": 12,
+          "state": "interrupted",
+          "stats": {
+            "done": 4,
+            "pending": 8
+          },
+          "status_note": "完结",
+          "template": "config",
+          "title": "测试作品slow",
+          "updated_at": 1795755509.9978921,
+          "url": "http://127.0.0.1:18871/book/slow",
+          "xlsx_path": null
+        },
+        {
+          "author": "测试作者",
+          "chapters": 6,
+          "chars": 4830,
+          "created_at": 1795755442.782979,
+          "error": null,
+          "id": "f63fb6af47a9",
+          "pages_done": 6,
+          "pages_total": 6,
+          "state": "done",
+          "stats": {
+            "done": 6
+          },
+          "status_note": "完结",
+          "template": "config",
+          "title": "测试作品normal",
+          "updated_at": 1795755444.021633,
+          "url": "http://127.0.0.1:18871/book/normal",
+          "xlsx_path": "./qa/crawler-review-2026-11-27/runtime/data/books/测试作品normal-f63fb6af47a9/测试作品normal.xlsx"
+        }
+      ],
+      "ui": "测试作品slow\tconfig\t4/12\n\t—\tinterrupted\tresume cancel\n测试作品normal\tconfig\t6/6\n\t6\tdone\txlsx"
+    }
+  },
+  "config_clobber": {
+    "toolIcon": {
+      "_tag": "website",
+      "pageUrl": "http://localhost:18870/"
+    },
+    "value": {
+      "configs": [
+        {
+          "content": "#story",
+          "follow_next": true,
+          "host": "127.0.0.1:18871",
+          "title": "h1",
+          "toc": "#toc a"
+        }
+      ],
+      "message": "đã lưu 127.0.0.1:18871.json → thử lại"
+    }
+  },
+  "mobile": {
+    "toolIcon": {
+      "_tag": "website",
+      "pageUrl": "http://localhost:18870/"
+    },
+    "value": {
+      "crawlButtonRight": 371.453125,
+      "pageWidth": 661,
+      "viewport": 390
+    }
+  }
+}

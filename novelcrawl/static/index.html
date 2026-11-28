@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>novelcrawl</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#141922;--line:#232b38;--fg:#d7dde7;--dim:#7c8798;
+        --acc:#5b9dff;--ok:#3ecf8e;--warn:#f0b43c;--err:#f2545b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+  .sub{color:var(--dim);margin-bottom:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  input{min-width:0;max-width:100%}
+  .table-wrap{overflow-x:auto}
+  .table-wrap table{min-width:800px}
+  .kv span{overflow-wrap:anywhere;min-width:0}
+  .st.partial{color:var(--warn)}
+  @media(max-width:600px){.wrap{padding:16px 10px}.row>input[type=text]{flex-basis:100%}.cand{flex-wrap:wrap}.cand em{max-width:100%}}
+  input[type=text]{flex:1;background:#0e131b;border:1px solid var(--line);border-radius:6px;
+        color:var(--fg);padding:9px 11px;font:inherit;outline:none}
+  input[type=text]:focus{border-color:var(--acc)}
+  button{background:#1d2635;border:1px solid var(--line);color:var(--fg);border-radius:6px;
+        padding:8px 14px;font:inherit;cursor:pointer}
+  button:hover{border-color:var(--acc);color:#fff}
+  button.pri{background:var(--acc);border-color:var(--acc);color:#08101f;font-weight:600}
+  button:disabled{opacity:.4;cursor:default}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;color:var(--dim);font-weight:500;font-size:11px;
+     text-transform:uppercase;letter-spacing:.06em;padding:0 8px 8px}
+  td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
+  .t{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{height:4px;background:#1b2230;border-radius:3px;overflow:hidden;margin-top:5px}
+  .bar>i{display:block;height:100%;background:var(--acc);transition:width .4s}
+  .st{font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid var(--line)}
+  .st.done{color:var(--ok);border-color:#1e5b41} .st.failed{color:var(--err);border-color:#5b2026}
+  .st.paused{color:var(--warn);border-color:#5a4415}
+  .st.crawling,.st.discovering,.st.assembling{color:var(--acc);border-color:#1f3d6b}
+  .st.interrupted{color:var(--warn);border-color:#5a4415}
+  .muted{color:var(--dim)} .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  pre{background:#0e131b;border:1px solid var(--line);border-radius:6px;padding:11px;
+      overflow:auto;max-height:280px;margin:10px 0 0;white-space:pre-wrap;color:#b9c4d4}
+  .hid{display:none}
+  .kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:3px 10px;margin-top:10px}
+  .kv b{color:var(--dim);font-weight:400}
+  .grid{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:10px}
+  .grid label{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .grid input{background:#0e131b;border:1px solid var(--line);border-radius:5px;color:var(--fg);
+        padding:6px 9px;font:inherit;outline:none}
+  .grid input:focus{border-color:var(--acc)}
+  .cand{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-top:1px solid var(--line);
+        cursor:pointer}
+  .cand:hover{background:#0e131b}
+  .cand code{color:var(--acc)}
+  .cand span{color:var(--dim);font-size:11px;white-space:nowrap}
+  .cand em{color:#94a3b8;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  details>summary{cursor:pointer;color:var(--dim);font-size:11px;letter-spacing:.06em;
+        text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>novelcrawl</h1>
+  <a href="/translate" style="color:var(--acc)">Translate · Audit →</a>
+  <div class="sub">crawl truyện TQ đã hoàn thành → xlsx (blocks dịch / segments đối soát)</div>
+
+  <div class="card">
+    <div class="row">
+      <input id="url" type="text" placeholder="https://www.52shuku.net/yanqing/25_b/bkgfk.html">
+      <button onclick="probe()">Kiểm tra</button>
+      <button class="pri" onclick="create()">Crawl</button>
+    </div>
+    <div id="probe" class="hid">
+      <div class="kv" id="probeKV"></div>
+      <pre id="probeSample"></pre>
+    </div>
+  </div>
+
+  <details class="card" id="cfgBox">
+    <summary>Site config — dạy tool site lạ (không cần sửa code)</summary>
+    <div class="grid">
+      <label>host</label><input id="cfgHost" type="text" readonly>
+      <label>toc_url</label><input id="cfgTocUrl" type="text" placeholder="https://site/book/{book}/1.html">
+      <label>toc_next</label><input id="cfgTocNext" type="text" placeholder="a.next-toc (nếu mục lục chia trang)">
+      <label>chapter_url</label><input id="cfgChapterUrl" type="text" placeholder="https://site/chapter/{book}/{id}.html">
+      <label>toc</label><input id="cfgToc" type="text" placeholder="ul.chapter-list a">
+      <label>content</label><input id="cfgContent" type="text" placeholder="#content">
+      <label>title</label><input id="cfgTitle" type="text" placeholder="h1">
+      <label>author</label><input id="cfgAuthor" type="text" placeholder="#author">
+      <label>follow_next</label><input id="cfgFollowNext" type="checkbox" checked>
+      <label>remove</label><input id="cfgRemove" type="text" placeholder=".nav,.ad">
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button onclick="loadCands()">Gợi ý selector</button>
+      <button class="pri" onclick="saveCfg()">Lưu config</button>
+      <button onclick="delCfg()">Xoá config</button>
+      <span id="cfgMsg" class="muted"></span>
+    </div>
+    <div id="cands"></div>
+  </details>
+
+  <div id="actionMsg" class="err" role="status"></div>
+  <div class="card">
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>truyện</th><th>template</th><th style="width:150px">tiến độ</th>
+        <th style="width:80px">chương</th><th style="width:86px">state</th>
+        <th style="width:210px"></th>
+      </tr></thead>
+      <tbody id="jobs"><tr><td colspan="6" class="muted">chưa có job</td></tr></tbody>
+    </table></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+let timer = null;
+async function api(url, options){
+  const response = await fetch(url, options);
+  const result = await response.json();
+  if(!response.ok) throw new Error(Array.isArray(result.detail) ? result.detail.map(e=>e.msg).join('; ') : String(result.detail || response.status));
+  return result;
+}
+
+async function probe(){
+  const url = $('#url').value.trim(); if(!url) return;
+  $('#probe').classList.remove('hid');
+  $('#probeKV').innerHTML = '<b>đang kiểm tra…</b>';
+  $('#probeSample').textContent = '';
+  try{
+    const r = await fetch('/api/probe?url=' + encodeURIComponent(url)).then(r=>r.json());
+    if (r.detail) throw new Error(r.detail);
+    const kv = $('#probeKV');
+    kv.innerHTML = `
+      <b>template</b><span>${esc(r.template)}${r.config?' <span class=ok>· config</span>':''}</span>
+      <b>title</b><span>${esc(r.title)||'<span class=muted>?</span>'}</span>
+      <b>author</b><span>${esc(r.author)||'<span class=muted>?</span>'}</span>
+      <b>trạng thái</b><span>${esc(r.status)}</span>
+      <b>đơn vị tìm được</b><span class="${r.chapters_found?'ok':'err'}">${r.chapters_found}</span>
+      <b>charset</b><span>${esc(r.encoding)}</span>
+      <b>challenge</b><span class="${r.challenge?'err':'ok'}">${r.challenge?'BỊ CHẶN':'không'}</span>
+      <b>ghi chú</b><span class="muted">${esc(r.note)}</span>`;
+    $('#probeSample').textContent = (r.sample||[]).join('\n\n') || '(không extract được text)';
+    if(r.host) $('#cfgHost').value = r.host;
+    $('#cfgMsg').textContent = r.config ? 'đang dùng config đã lưu' :
+      (r.template==='unsupported' ? 'site lạ → bấm "Gợi ý selector"' : '');
+    const configs = await fetch('/api/configs').then(r=>r.json());
+    const cfg = configs.find(c=>c.host===r.host) || {};
+    for(const [id,key] of [['cfgTocUrl','toc_url'],['cfgTocNext','toc_next'],['cfgChapterUrl','chapter_url'],['cfgToc','toc'],['cfgContent','content'],['cfgTitle','title'],['cfgAuthor','author']]) $('#'+id).value=cfg[key]||'';
+    $('#cfgRemove').value=(cfg.remove||[]).join(',');
+    $('#cfgFollowNext').checked=cfg.follow_next!==false;
+  }catch(e){
+    $('#probeKV').innerHTML = `<b class="err">lỗi</b><span>${esc(e.message)}</span>`;
+  }
+}
+
+async function create(){
+  const url = $('#url').value.trim(); if(!url) return;
+  try {
+    await api('/api/jobs', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({url})});
+    $('#actionMsg').textContent = '';
+    refresh();
+  } catch(e) { $('#actionMsg').textContent = e.message; }
+}
+
+function setSel(id, v){ document.getElementById(id).value = v; }
+
+async function loadCands(){
+  const url = $('#url').value.trim(); if(!url) return;
+  $('#cands').innerHTML = '<div class="cand"><em>đang lấy mẫu…</em></div>';
+  try{
+    const r = await fetch('/api/candidates?url=' + encodeURIComponent(url)).then(r=>r.json());
+    if(r.detail) throw new Error(r.detail);
+    $('#cfgHost').value = r.host;
+    let h = '<div class="cand" style="border:0;color:var(--dim);font-size:11px">NỘI DUNG — bấm để chọn</div>';
+    h += (r.content||[]).map(c =>
+      `<div class="cand" data-field="cfgContent" data-selector="${esc(c.selector)}">
+        <code>${esc(c.selector)}</code><span>${c.chars} chữ · ${c.paras} đoạn</span>
+        <em>${esc(c.sample)}</em></div>`).join('');
+    h += '<div class="cand" style="border:0;color:var(--dim);font-size:11px">MỤC LỤC</div>';
+    h += (r.toc||[]).map(c =>
+      `<div class="cand" data-field="cfgToc" data-selector="${esc(c.selector)}">
+        <code>${esc(c.selector)}</code><span>${c.chapters} chương</span>
+        <em>${esc(c.sample)}</em></div>`).join('');
+    $('#cands').innerHTML = h || '<div class="cand"><em>không thấy ứng viên</em></div>';
+    document.querySelectorAll('.cand[data-field]').forEach(el => el.onclick = () => setSel(el.dataset.field, el.dataset.selector));
+  }catch(e){
+    $('#cands').innerHTML = `<div class="cand"><em class="err">${esc(e.message)}</em></div>`;
+  }
+}
+
+async function saveCfg(){
+  const host = $('#cfgHost').value.trim();
+  if(!host) return;
+  const body = {
+    host,
+    toc_url: $('#cfgTocUrl').value.trim() || null,
+    toc_next: $('#cfgTocNext').value.trim() || null,
+    chapter_url: $('#cfgChapterUrl').value.trim() || null,
+    toc: $('#cfgToc').value.trim() || null,
+    content: $('#cfgContent').value.trim() || null,
+    title: $('#cfgTitle').value.trim() || null,
+    author: $('#cfgAuthor').value.trim() || null,
+    remove: $('#cfgRemove').value.split(',').map(s=>s.trim()).filter(Boolean),
+    follow_next: $('#cfgFollowNext').checked,
+  };
+  try {
+  const r = await api('/api/configs', {method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify(body)});
+  if(r.detail){ $('#cfgMsg').innerHTML = `<span class="err">${esc(r.detail)}</span>`; return; }
+  $('#cfgMsg').textContent = 'đã lưu ' + host + '.json → thử lại';
+  probe();
+  } catch(e) { $('#cfgMsg').textContent=e.message; }
+}
+
+async function delCfg(){
+  const host = $('#cfgHost').value.trim(); if(!host) return;
+  try {
+  await api('/api/configs/' + encodeURIComponent(host), {method:'DELETE'});
+  $('#cfgMsg').textContent = 'đã xoá config ' + host;
+  $('#cands').innerHTML = '';
+  probe();
+  } catch(e) { $('#cfgMsg').textContent=e.message; }
+}
+
+async function act(id, what){
+  try {
+    const response = await fetch(`/api/jobs/${id}/${what}`, {method:'POST'});
+    const result = await response.json();
+    if(!response.ok) throw new Error(result.detail || response.status);
+    $('#actionMsg').textContent = '';
+    refresh();
+  } catch(e) { $('#actionMsg').textContent = e.message; }
+}
+
+async function refresh(){
+  clearTimeout(timer);
+  let jobs;
+  try {
+    const response = await fetch('/api/jobs');
+    if(!response.ok) throw new Error(response.status);
+    jobs = await response.json();
+  } catch(e) { timer = setTimeout(refresh, 3000); return; }
+  const tb = $('#jobs');
+  if(!jobs.length){ tb.innerHTML = '<tr><td colspan="6" class="muted">chưa có job</td></tr>'; timer=setTimeout(refresh,4000); return; }
+  tb.innerHTML = jobs.map(j=>{
+    const total = j.pages_total||0, done = j.pages_done||0;
+    const pct = total ? Math.round(done/total*100) : 0;
+    const active = ['crawling','discovering','assembling','queued'].includes(j.state);
+    const completeness = {catalogued:'đã tải mục lục',unknown:'chưa rõ đủ truyện',incomplete:'còn thiếu'}[j.completeness] || '';
+    const st = `<span class="st ${j.state}">${j.state}</span><div class="muted" style="font-size:10px">${completeness}</div>`;
+    const acts = [];
+    if(active) acts.push(`<button onclick="act('${j.id}','pause')">pause</button>`);
+    if(['paused','interrupted','failed'].includes(j.state))
+      acts.push(`<button onclick="act('${j.id}','resume')">resume</button>`);
+    if(active || ['paused','interrupted'].includes(j.state)) acts.push(`<button onclick="act('${j.id}','cancel')">cancel</button>`);
+    if(j.xlsx_path)
+      acts.push(`<a href="/api/jobs/${j.id}/download"><button class="pri">xlsx</button></a>`);
+    return `<tr>
+      <td class="t" title="${esc(j.title||j.url)}">${esc(j.title)||'<span class=muted>'+esc(j.url)+'</span>'}
+        ${j.error?`<div class="err" style="font-size:11px">${esc(j.error).slice(0,90)}</div>`:''}</td>
+      <td class="muted">${esc(j.template)||'—'}</td>
+      <td>${total?`<span class="muted">${done}/${total}</span>
+          <div class="bar"><i style="width:${pct}%"></i></div>`:'<span class="muted">—</span>'}</td>
+      <td>${j.chapters||'—'}</td>
+      <td>${st}</td>
+      <td style="text-align:right">${acts.join(' ')}</td>
+    </tr>`;
+  }).join('');
+  const anyActive = jobs.some(j=>['crawling','discovering','assembling','queued'].includes(j.state));
+  clearTimeout(timer);
+  timer = setTimeout(refresh, anyActive ? 1000 : 4000);
+}
+refresh();
+$('#url').addEventListener('keydown', e=>{ if(e.key==='Enter') probe(); });
+</script>
+</body>
+</html>

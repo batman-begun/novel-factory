@@ -1,0 +1,15 @@
+{
+  "host": "www.81txt.net",
+  "_why": "TOC ẩn sau /book/{id}/1.html, anchor chương chỉ có onclick=nljqx(id), nội dung trong document.writeln(base64)",
+  "toc_url": "http://www.81txt.net/book/{book}/1.html",
+  "chapter_url": "http://www.81txt.net/chapter/{book}/{id}.html",
+  "content": ".word_read",
+  "title": ".info h1",
+  "remove": [
+    ".read_btn",
+    ".tuijian",
+    ".recommend"
+  ],
+  "follow_next": true,
+  "toc": "ul.section-list a"
+}

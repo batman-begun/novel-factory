@@ -1,0 +1,71 @@
+test_glossary_replacement_group_is_checked_at_configuration (test_translation_review.ConfigAndShapeTests.test_glossary_replacement_group_is_checked_at_configuration) ... ok
+test_infinite_retry_after_is_not_a_permanent_unserializable_deadline (test_translation_review.ConfigAndShapeTests.test_infinite_retry_after_is_not_a_permanent_unserializable_deadline) ... ok
+test_malformed_model_metadata_does_not_crash_worker (test_translation_review.ConfigAndShapeTests.test_malformed_model_metadata_does_not_crash_worker) ... ok
+test_malformed_provider_envelope_is_a_provider_error (test_translation_review.ConfigAndShapeTests.test_malformed_provider_envelope_is_a_provider_error) ... ok
+test_openrouter_uses_its_own_key_by_default (test_translation_review.ConfigAndShapeTests.test_openrouter_uses_its_own_key_by_default) ... ok
+test_optional_metadata_wrong_top_level_is_rejected_without_exception (test_translation_review.ConfigAndShapeTests.test_optional_metadata_wrong_top_level_is_rejected_without_exception) ... ok
+test_unknown_named_replacement_group_is_a_configuration_error (test_translation_review.ConfigAndShapeTests.test_unknown_named_replacement_group_is_a_configuration_error) ... ok
+test_audit_revisions_keep_parent_source_hashes (test_translation_review.JourneyCase.test_audit_revisions_keep_parent_source_hashes) ... ok
+test_bad_patch_type_is_a_validation_error_not_worker_crash (test_translation_review.JourneyCase.test_bad_patch_type_is_a_validation_error_not_worker_crash) ... ok
+test_coherently_reversed_chapters_are_not_imported_out_of_order (test_translation_review.JourneyCase.test_coherently_reversed_chapters_are_not_imported_out_of_order) ... ok
+test_docx_line_break_inside_paragraph_survives_as_word_break (test_translation_review.JourneyCase.test_docx_line_break_inside_paragraph_survives_as_word_break) ... ok
+test_glossary_configuration_error_does_not_consume_three_generations (test_translation_review.JourneyCase.test_glossary_configuration_error_does_not_consume_three_generations) ... ok
+test_invalid_correction_matrix_does_not_mutate_the_parent (test_translation_review.JourneyCase.test_invalid_correction_matrix_does_not_mutate_the_parent) ... ok
+test_invalid_glossary_priority_rejected_before_a_generation (test_translation_review.JourneyCase.test_invalid_glossary_priority_rejected_before_a_generation) ... ok
+test_manager_does_not_leave_resumed_job_queued_without_a_worker (test_translation_review.JourneyCase.test_manager_does_not_leave_resumed_job_queued_without_a_worker) ... ok
+test_optional_bad_delta_cannot_crash_or_discard_valid_translation (test_translation_review.JourneyCase.test_optional_bad_delta_cannot_crash_or_discard_valid_translation) ... ok
+test_pause_cannot_erase_provider_cooldown (test_translation_review.JourneyCase.test_pause_cannot_erase_provider_cooldown) ... ok
+test_plan_can_explain_too_small_input_budget_without_calling_model (test_translation_review.JourneyCase.test_plan_can_explain_too_small_input_budget_without_calling_model) ... ok
+test_plan_returns_checkpoint_not_recomputed_context (test_translation_review.JourneyCase.test_plan_returns_checkpoint_not_recomputed_context) ... ok
+test_provider_cooldown_applies_to_another_run_in_the_same_scope (test_translation_review.JourneyCase.test_provider_cooldown_applies_to_another_run_in_the_same_scope) ... ok
+test_rejected_context_does_not_suppress_a_new_proposal (test_translation_review.JourneyCase.test_rejected_context_does_not_suppress_a_new_proposal) ... FAIL
+test_resume_after_repeated_429_preserves_a_full_content_attempt_budget (test_translation_review.JourneyCase.test_resume_after_repeated_429_preserves_a_full_content_attempt_budget) ... ok
+test_retry_export_remains_a_draft_until_work_is_finished (test_translation_review.JourneyCase.test_retry_export_remains_a_draft_until_work_is_finished) ... ok
+test_retry_history_preserves_issue_while_current_result_is_resolved (test_translation_review.JourneyCase.test_retry_history_preserves_issue_while_current_result_is_resolved) ... ok
+test_retry_only_problem_unit_does_not_require_unlocking_good_sibling (test_translation_review.JourneyCase.test_retry_only_problem_unit_does_not_require_unlocking_good_sibling) ... ok
+test_retry_retires_provisional_context_from_the_problem_unit (test_translation_review.JourneyCase.test_retry_retires_provisional_context_from_the_problem_unit) ... FAIL
+test_review_page_is_bounded_and_includes_missing_unit_error (test_translation_review.JourneyCase.test_review_page_is_bounded_and_includes_missing_unit_error) ... ok
+test_source_completeness_receipt_cannot_be_dropped_on_import (test_translation_review.JourneyCase.test_source_completeness_receipt_cannot_be_dropped_on_import) ... ok
+test_summary_and_state_poll_do_not_load_the_whole_story_in_python (test_translation_review.JourneyCase.test_summary_and_state_poll_do_not_load_the_whole_story_in_python) ... ok
+test_unchanged_chinese_output_requires_review_and_draft_export (test_translation_review.JourneyCase.test_unchanged_chinese_output_requires_review_and_draft_export) ... ok
+
+======================================================================
+FAIL: test_rejected_context_does_not_suppress_a_new_proposal (test_translation_review.JourneyCase.test_rejected_context_does_not_suppress_a_new_proposal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 292, in test_rejected_context_does_not_suppress_a_new_proposal
+    self.assertEqual(sorted(e['status'] for e in self.store.entries(rid)), ['provisional', 'rejected'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['rejected'] != ['provisional', 'rejected']
+
+First differing element 0:
+'rejected'
+'provisional'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'rejected'
+
+- ['rejected']
++ ['provisional', 'rejected']
+
+======================================================================
+FAIL: test_retry_retires_provisional_context_from_the_problem_unit (test_translation_review.JourneyCase.test_retry_retires_provisional_context_from_the_problem_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_translation_review.py", line 275, in test_retry_retires_provisional_context_from_the_problem_unit
+    self.engine.run(aid)
+    ~~~~~~~~~~~~~~~^^^^^
+  File "./noveltranslate/engine.py", line 465, in run
+    reply = provider.generate(effective)
+  File "./tests/test_translate.py", line 97, in generate
+    result = self.hook(request)
+  File "./tests/test_translation_review.py", line 266, in propose
+    self.assertFalse(any(e['value'] == 'Tên cũ' for e in entries))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.669s
+
+FAILED (failures=2)
