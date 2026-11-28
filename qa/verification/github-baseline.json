@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "repository": "https://github.com/batman-begun/novel-factory",
+  "source_commit": "c6a9ca968cdd8ccbf82a5c490114466c8ad7a4c1",
+  "workflow": "https://github.com/batman-begun/novel-factory/actions/runs/46112223672",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "test (3.14)",
+      "conclusion": "success",
+      "url": "https://github.com/batman-begun/novel-factory/actions/runs/46112223672/job/140878084729"
+    },
+    {
+      "name": "test (3.11)",
+      "conclusion": "success",
+      "url": "https://github.com/batman-begun/novel-factory/actions/runs/46112223672/job/140878084989"
+    }
+  ],
+  "publication": {
+    "visibility": "public",
+    "anonymous_api_http_status": 200,
+    "default_branch": "main"
+  },
+  "scope": "baseline application and handoff, no hosted deployment or real model generation"
+}

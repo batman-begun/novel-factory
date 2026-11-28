@@ -19,3 +19,5 @@ Hai session trước cùng thao tác một workspace nguồn. Bản tích hợp 
 Chủ dự án yêu cầu repo public tên Novel Factory và khả năng tiếp quản từ repo khi đổi agent/platform. Tên slug dùng `novel-factory`. Nghiên cứu GiftU tại main `a9456a0f31916a1070dce15c3339db4a985b3a01` để áp dụng README, PRODUCT, HANDOFF, HISTORY, AGENTS, file dẫn provider, commit/PR handoff và CI. [GiftU](https://github.com/batman-begun/GiftU/tree/a9456a0f31916a1070dce15c3339db4a985b3a01).
 
 Quyền làm việc của mọi agent được ghi trong AGENTS và gắn với task người dùng cấp. Handoff phân biệt task đã giao với benchmark đề xuất. Tài liệu thiết kế/review cũ chuyển vào archive, evidence giữ dưới qa, runtime data và code snapshot trước sửa được loại khỏi bản public. Path riêng của máy được chuyển thành đường dẫn repo/placeholder trong log. CI dùng fixture/stub, không có model credentials. Chưa chọn license hoặc phát hành dịch vụ public.
+
+Baseline `c6a9ca968cdd8ccbf82a5c490114466c8ad7a4c1` đã được push lên repo public và CI pass trên Ubuntu với Python 3.11/3.14. Lượt kiểm local chạy 135/135 test và smoke server bằng data root tạm. [Bằng chứng publication/CI](../qa/verification/github-baseline.json).
